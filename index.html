@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sancia</title><meta name="claude:search" content="Sancia Wilson portfolio: scroll-driven particle morph through brain, heart, hands; skills with dealt cards; experience route; project browser with demos; fun about page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--heart:#ff3d68;--brain:#a17bff;--move:#ffb020;--uro:#2ad4c2;--em:#2ee6a6;--ink:#eef7f2;--mut:#93b3a6;--line:rgba(220,255,240,.12);
+--serif:'Instrument Serif',Georgia,serif;--sans:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:26px;padding:18px clamp(16px,4vw,44px);mix-blend-mode:difference;color:#fff}
+.topnav .lg{font:italic 24px var(--serif);margin-right:auto}.topnav a.l{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(255,255,255,.7);border-radius:50%;pointer-events:none;z-index:95;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:difference}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,255,255,.9)}@media(pointer:coarse){#cur{display:none}}
+#hov{will-change:transform;position:fixed;left:0;top:0;width:300px;height:210px;object-fit:cover;border-radius:6px;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+[data-r]{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}[data-r].in{opacity:1;transform:none;filter:none}
+#dr{position:fixed;inset:0;z-index:80;pointer-events:none}#dr .sc{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .4s}#dr .pn{position:absolute;top:0;right:0;bottom:0;width:min(640px,100vw);background:#06120f;border-left:1px solid var(--line);transform:translateX(102%);transition:transform .6s cubic-bezier(.7,0,.2,1);overflow:auto;padding:28px clamp(18px,4vw,44px) 60px}
+#dr.on{pointer-events:auto}#dr.on .sc{opacity:1}#dr.on .pn{transform:none}#dr .x{position:sticky;top:0;float:right;font:500 12px var(--mono);letter-spacing:.14em;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:#06120f}
+#dr h2{font-size:clamp(36px,5vw,56px);margin:18px 0 10px}#dr .meta{color:var(--mut);font-size:15px}#dr img{width:100%;border-radius:8px;margin:14px 0 0;display:block}#dr ul{padding-left:18px}#dr li{margin:8px 0}#dr .sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#dr .sk span{font:500 11px var(--mono);letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mut)}
+#dr .ph{border:1px dashed var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mut);display:inline-block;margin:4px 6px 0 0}
+@media(prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;filter:none;transition:none}}
+
+:root{--bg:#f3ecdc;--paper2:#e9e0cb;--em:#2a7a55;--ink:#1e3a2b;--mut:#5f6e62;--line:rgba(30,58,43,.2);--heart:#c43a52;--brain:#7d5bb8;--move:#d99a1e;--uro:#21857f;--serif:'DM Serif Display',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--mono:'Outfit',system-ui,sans-serif;--card:rgba(255,255,255,.55)}
+body{background:var(--bg)}
+.xglow{position:fixed;left:0;top:0;width:900px;height:900px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--acc,#34e0a1) 16%,transparent),transparent 62%);transition:background 1s}
+.topnav{mix-blend-mode:normal;background:linear-gradient(var(--bg),rgba(243,236,220,0))}.topnav a.l{opacity:.65;padding-bottom:3px;border-bottom:1px solid transparent}.topnav a.l.on{opacity:1;border-color:var(--em)}
+h1,h2,h3{font-weight:300}
+.route{display:none}body.r-home #home,body.r-skills #skills,body.r-exp #exp,body.r-proj #proj,body.r-about #about{display:block}
+.wrap{max-width:1300px;margin:0 auto;padding:120px clamp(16px,5vw,72px) 100px}.wrap>h1{font-size:clamp(54px,7.5vw,118px);margin:14px 0 18px;line-height:.95}.wrap>h1 em{color:var(--em)}.lead{font-size:19px;color:var(--mut);max-width:36em}
+/* home morph */
+#track{position:relative}.stage{position:sticky;top:0;height:100vh;overflow:hidden}#pc{position:absolute;inset:0;width:100%;height:100%}
+.pan{position:absolute;left:clamp(16px,5vw,80px);top:50%;width:min(42vw,560px);transform:translateY(-50%);opacity:0;pointer-events:none}.pan.act{pointer-events:auto}
+.pan h1{font-size:clamp(56px,7.6vw,124px);line-height:.92}.pan h1 em{font-style:italic;color:var(--em)}.pan h2{font-size:clamp(46px,5.6vw,86px);line-height:.95;color:var(--c)}.pan p{font-size:18px;color:#33493c;max-width:30em}
+.pl{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}.pl a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font:clamp(20px,1.9vw,26px)/1.15 var(--serif);transition:padding .35s,color .3s}.pl a:hover{padding-left:12px;color:var(--c)}.pl small{display:block;font:14px var(--sans);color:var(--mut);margin-top:5px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips2 span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px}.chips2 b{color:var(--em);font-weight:700;margin-right:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.bt{border:1px solid var(--line);border-radius:99px;padding:11px 20px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:.3s}.bt:hover,.bt.p{background:var(--em);color:#fff;border-color:var(--em)}
+.prog{position:absolute;right:clamp(14px,2.5vw,36px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}.prog a{width:10px;height:10px;border-radius:50%;border:1px solid rgba(30,58,43,.45);transition:.3s;position:relative}.prog a.on{background:var(--c);border-color:var(--c);transform:scale(1.4)}.prog a span{position:absolute;right:20px;top:-4px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:.3s;color:var(--c)}.prog a:hover span,.prog a.on span{opacity:1}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:500 10px var(--mono);letter-spacing:.2em;color:var(--mut)}
+/* skills */
+.skl{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,5vw,70px);margin-top:44px;align-items:start}.sklist{position:sticky;top:90px}.sklist h4{font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;margin:20px 0 6px;color:var(--gc)}
+.sklist button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:7px 12px;font:18px var(--serif);border-radius:8px;transition:.25s}.sklist button span{font:12px var(--mono);color:var(--mut)}.sklist button:hover{background:var(--card)}.sklist button.on{background:var(--gc);color:#fff}.sklist button.on span{color:#fff}
+.table{position:relative}.icard{position:absolute;width:min(340px,48%);background:#fbf7ec;border:1px solid rgba(30,58,43,.14);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(60,45,20,.16);transition:transform .6s cubic-bezier(.2,.9,.25,1.2),opacity .4s,box-shadow .3s;opacity:0;display:block}
+.icard.in{opacity:1}.icard:hover{z-index:9;box-shadow:0 30px 70px rgba(60,45,20,.22),0 0 0 1px var(--c)}.icard .top{display:flex;justify-content:space-between;align-items:center}.icard .top i{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font:700 13px var(--mono);font-style:normal}
+.icard h3{font:24px/1.1 var(--serif);margin:14px 0 10px}.icard p{font-size:14.5px;color:var(--mut);margin:0}.icard .go{margin-top:14px;font:500 11px var(--mono);letter-spacing:.12em;color:var(--c)}
+/* experience route */
+.route-wrap{position:relative;margin-top:60px}.route-wrap svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:100%;overflow:visible}
+.route-wrap path.bg{stroke:rgba(30,58,43,.14)}.route-wrap path{fill:none;stroke-width:3}.route-wrap path.fg{stroke:var(--em)}
+.stn{width:calc(50% - 80px);margin-bottom:60px;position:relative;opacity:.2;transform:translateY(30px) scale(.96);transition:.7s cubic-bezier(.2,.8,.2,1)}.stn.on{opacity:1;transform:none}.stn:nth-child(even){margin-left:auto}
+.stn a{display:block;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s}.stn a:hover{border-color:var(--c);transform:translateY(-4px)}.stn .big{font:clamp(24px,2.4vw,34px)/1.12 var(--serif);margin:10px 0 12px}.stn .who{font-size:14.5px;color:var(--mut)}.stn .k{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.stn:before{content:"";position:absolute;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}.stn:nth-child(odd):before{right:-89px}.stn:nth-child(even):before{left:-89px}
+/* projects */
+.pj{display:grid;grid-template-columns:290px 1fr;gap:clamp(20px,4vw,60px);align-items:start;margin-top:30px}.side{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}.side .mono{margin:18px 12px 6px}.side a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:10px;font-size:15px;transition:.25s}.side a:hover{background:var(--card)}.side a.on{background:color-mix(in srgb,var(--c) 22%,transparent)}.side a i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.pc{animation:pin .6s cubic-bezier(.2,.8,.2,1)}@keyframes pin{from{opacity:0;transform:translateY(20px)}}.pc h2{font-size:clamp(40px,5vw,74px);line-height:1;margin:12px 0}.pc .hero{width:100%;max-height:460px;object-fit:cover;border-radius:16px;margin:22px 0}.pc ul li{margin:9px 0}.chipz{display:flex;flex-wrap:wrap;gap:6px}.chipz a{font:500 11px var(--mono);border:1px solid var(--line);border-radius:99px;padding:5px 11px}.chipz a:hover{border-color:var(--c)}.ph2{display:inline-block;border:1px dashed var(--line);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut);margin:4px 6px 0 0}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.gl img{width:100%;border-radius:10px}.gl p{font-size:13px;color:var(--mut);margin:6px 0 0}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:24px 0}.demo .dh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.demo .dh b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cc);margin-right:auto}.demo button.btn{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}.demo button.btn.on{background:var(--cc);color:#fff}.demo .dn{font-size:13px;color:var(--mut);margin-top:10px}.demo .dout{font:italic 24px var(--serif);margin-top:8px;color:var(--cc)}.demo input[type=range]{accent-color:var(--cc)}.demo label{font-size:14px;color:var(--mut)}
+/* about */
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:start;margin-top:20px}.pol{background:#fffdf7;padding:14px 14px 54px;border-radius:4px;box-shadow:0 30px 60px rgba(60,45,20,.16);transform:rotate(-4deg);position:relative;transition:transform .2s}.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.pol span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:italic 22px var(--serif);color:#1b2a22}
+.sticker{position:absolute;padding:8px 14px;border-radius:99px;font:700 13px var(--sans);color:#fff;cursor:grab;user-select:none;touch-action:none;box-shadow:0 8px 20px rgba(60,45,20,.15)}
+.deck{position:relative;height:260px;margin-top:34px;cursor:pointer}.fc{position:absolute;inset:0;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;box-shadow:0 20px 50px rgba(60,45,20,.15)}.fc b{font:500 clamp(26px,2.6vw,38px)/1.1 var(--serif)}.fc.out{transform:translateX(120%) rotate(18deg)!important;opacity:0}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.now div{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.now b{display:block;font:20px var(--serif);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}.st{padding:28px 22px 28px 0;border-bottom:1px solid var(--line);display:block}.st .num{font:300 clamp(48px,5.5vw,84px)/1 var(--serif);color:var(--em)}.st p{margin:10px 0 6px}
+footer{padding:70px clamp(16px,5vw,72px) 46px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{font-size:clamp(44px,7vw,100px)}
+@media(max-width:860px){.pan{left:16px;right:16px;width:auto;top:auto;bottom:20px;transform:none;background:linear-gradient(rgba(243,236,220,0),var(--bg) 25%);padding-top:40px}.pan h1{font-size:50px}.pan p{font-size:15.5px}.pl small,.prog{display:none}.skl,.pj,.ab{grid-template-columns:1fr}.sklist,.side{position:static;display:flex;flex-wrap:wrap;gap:6px;max-height:none}.sklist h4,.side .mono{display:none}.sklist button{width:auto;font-size:15px;border:1px solid var(--line)}.sklist button span{display:none}.side{flex-wrap:nowrap;overflow-x:auto}.side a{white-space:nowrap;border:1px solid var(--line)}.table{display:grid;gap:14px}.icard{position:relative!important;left:auto!important;top:auto!important;width:100%;transform:none!important}.route-wrap svg{left:14px;transform:none}.stn,.stn:nth-child(even){width:auto;margin-left:46px}.stn:before,.stn:nth-child(even):before{left:-39px;right:auto}.now,.stats{grid-template-columns:1fr}.topnav a.l{font-size:9.5px;letter-spacing:.08em}.topnav{gap:10px}}
+
+body{background:var(--bg);color:var(--ink);font-weight:400}
+.grain{opacity:.28;mix-blend-mode:multiply}
+.shade{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 140px,rgba(30,40,25,.06) 140px 220px,transparent 220px 300px);filter:blur(30px);animation:sway 26s ease-in-out infinite alternate;transform-origin:30% 0}
+@keyframes sway{to{transform:rotate(2deg) translateX(30px)}}
+.topnav{color:var(--ink);mix-blend-mode:normal;background:linear-gradient(var(--bg) 40%,rgba(243,236,220,0))}.topnav .lg{font:24px var(--serif);font-style:normal}
+.mono{font:600 11px/1.4 var(--sans);letter-spacing:.2em}
+h1,h2,h3{font-weight:400;letter-spacing:0}.pan h1{text-transform:uppercase;font-size:clamp(54px,7vw,112px);line-height:.92}.pan h1 em{font-style:normal;color:var(--em)}.pan h2{text-transform:uppercase}.wrap>h1{text-transform:uppercase}
+#cur{border-color:var(--ink);mix-blend-mode:normal}#cur.big{background:rgba(42,122,85,.15)}
+.bt{border-color:var(--ink)}.bt:hover,.bt.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.icard{box-shadow:0 14px 34px rgba(60,45,20,.14)}
+.demo{background:#1e3a2b;color:#eef3ea;border-color:#1e3a2b}
+.fc{color:#fff}.sticker{color:#fff}
+.stn:before{background:var(--bg)}
+.stamp6{position:absolute;right:clamp(20px,6vw,90px);bottom:56px;width:130px;height:130px;animation:spin 30s linear infinite;pointer-events:none}.stamp6 text{font:600 11px var(--sans);letter-spacing:.3em;fill:var(--ink)}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.pan{background:linear-gradient(rgba(243,236,220,0),var(--bg) 22%)}.stamp6{display:none}}
+#body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#body .ol .b{fill:none;stroke:var(--ink);stroke-width:calc(4.4px*var(--k,1))}
+#body .ol .a{fill:none;stroke:var(--ink);stroke-width:calc(30px + 4.4px*var(--k,1));stroke-linecap:round}
+#body .ol .l{fill:none;stroke:var(--ink);stroke-width:calc(48px + 4.4px*var(--k,1));stroke-linecap:round}
+#body .ol .f{fill:none;stroke:var(--ink);stroke-width:calc(7px + 4.4px*var(--k,1));stroke-linecap:round}
+#body .fl .b{fill:#f6d9c4;stroke:none}#body .fl .a{fill:none;stroke:#f6d9c4;stroke-width:30px;stroke-linecap:round}#body .fl .l{fill:none;stroke:#2a7a55;stroke-width:48px;stroke-linecap:round}#body .fl .f{fill:none;stroke:#f6d9c4;stroke-width:7px;stroke-linecap:round}
+#body .lung path{fill:#cfe0c8;stroke:var(--ink);stroke-width:calc(1.6px*var(--k,1))}
+#body .art{fill:none;stroke:#c43a52;stroke-opacity:.5;stroke-width:calc(1.4px*var(--k,1));stroke-dasharray:3 9;animation:flow 2.4s linear infinite}
+#body .nrv{fill:none;stroke:#7d5bb8;stroke-opacity:.45;stroke-width:calc(1.2px*var(--k,1));stroke-dasharray:1.5 14;animation:flow 3.2s linear infinite reverse}
+@keyframes flow{to{stroke-dashoffset:-48}}
+#body .organ{cursor:pointer}
+#body .org{fill:var(--oc);stroke:var(--ink);stroke-width:calc(2px*var(--k,1));stroke-linejoin:round}
+#body #o-brain .org{fill:#e7a6bd}#body #o-brain .gy{stroke:#9b4f6c;stroke-opacity:1}
+#body .ves{fill:none;stroke:var(--oc);stroke-linecap:round}
+#body .gy{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:calc(1.3px*var(--k,1));stroke-linecap:round}
+#body .shine{fill:#fff;opacity:.55}
+#body .spark{fill:none;stroke:#fff;stroke-width:calc(2px*var(--k,1));stroke-linecap:round;stroke-dasharray:4 60;animation:spark 3.2s linear infinite}
+#body .spark.h{stroke-dasharray:6 90;animation-duration:2.1s}
+@keyframes spark{from{stroke-dashoffset:64}to{stroke-dashoffset:-64}}
+#body .beat{transform-box:fill-box;transform-origin:50% 60%;animation:beat 1.05s infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.08)}22%{transform:scale(.98)}30%{transform:scale(1.04)}}
+#body .fluid{fill:#7fd1c6;animation:wave 2.6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateX(-20px)}to{transform:translateX(0)}}
+#body .trace{fill:none;stroke:#d99a1e;stroke-width:calc(1.8px*var(--k,1));stroke-dasharray:4 4;animation:flow 6s linear infinite}
+#body .tip{fill:#d99a1e;stroke:var(--ink);stroke-width:calc(1px*var(--k,1));animation:tip 1.6s ease-in-out infinite}@keyframes tip{50%{opacity:.35}}
+#body .face path{fill:none;stroke:var(--ink);stroke-width:calc(2px*var(--k,1));stroke-linecap:round}#body .blush{fill:#e98a9a;opacity:.6}
+#body .sprout .stem{fill:none;stroke:var(--ink);stroke-width:calc(2px*var(--k,1));stroke-linecap:round}#body .leaf{fill:#2a7a55;stroke:var(--ink);stroke-width:calc(1.6px*var(--k,1))}
+#body .sprout{transform-box:fill-box;transform-origin:50% 100%;animation:sway2 4s ease-in-out infinite alternate}@keyframes sway2{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#body .ground path{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:calc(1.4px*var(--k,1));stroke-linecap:round}#body .flw circle{fill:#d99a1e;stroke:var(--ink);stroke-width:calc(1.2px*var(--k,1))}
+#body .labels{transition:opacity .5s}#body .labels path{stroke:var(--ink);stroke-width:calc(.9px*var(--k,1));stroke-dasharray:2 3}#body .labels text{font:italic 15px var(--serif);fill:var(--ink)}#body .labels .fig{font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;fill:var(--mut)}
+
+#body .organ:hover{filter:drop-shadow(0 0 5px var(--oc))}
+#pinl{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;opacity:0;will-change:transform}
+.pin b{display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--c);color:#fff;border:2px solid var(--ink);font:700 12px var(--sans);transition:transform .3s}
+.pin span{font:500 13px var(--sans);background:#fffdf7;border:1.5px solid var(--ink);color:var(--ink);padding:5px 10px;border-radius:99px;white-space:nowrap;margin-top:-13px;opacity:0;transform:translateX(-6px);transition:.3s}
+.pin:hover b,.pin.hl b{transform:scale(1.3)}.pin:hover span,.pin.hl span{opacity:1;transform:none}
+.pl a b.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:700 11px var(--sans);margin-right:10px;vertical-align:3px}
+@media(max-width:860px){.pin span{display:none}}
+@media(prefers-reduced-motion:reduce){#body *,.shade,.stamp6{animation:none!important}}
+
+.pan[data-ch]{background:#fbf7ec;border:1.5px solid var(--ink);border-radius:20px;padding:26px 28px 10px;box-shadow:6px 6px 0 rgba(30,58,43,.9)}.pan[data-ch] .pl a:last-child{border-bottom:0}
+.stamp6{transition:opacity .5s}
+
+#body .breathe path{transform-box:fill-box;transform-origin:50% 0;animation:breathe 4.2s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.06,1.05)}}
+/* skills: clean grid deal */
+.table{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;min-height:0!important;align-content:start}
+.skh{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}.skh h3{font:30px var(--serif);margin:0}.skh span{color:var(--mut);font-size:14px}
+.icard{position:relative!important;left:auto!important;top:auto!important;width:auto!important;opacity:0;transform:translateY(24px) rotate(-2deg) scale(.96)!important;transition:transform .55s cubic-bezier(.2,.9,.3,1.15) calc(var(--i)*70ms),opacity .4s calc(var(--i)*70ms),box-shadow .25s!important;border:1.5px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important}
+.icard.in{opacity:1;transform:none!important}.icard.in:hover{transform:translate(-3px,-3px)!important;box-shadow:7px 7px 0 var(--c)!important}.icard p{font-size:15.5px!important;color:var(--ink)!important}
+/* experience */
+.route-wrap{margin-top:40px}.tops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:60px}
+.top3{background:#fbf7ec;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transition:.3s;opacity:0;transform:translateY(20px)}.top3.on{opacity:1;transform:none}.top3:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--c)}
+.top3 img{width:100%;height:200px;object-fit:cover;display:block;border-bottom:1.5px solid var(--ink)}.top3 .in{padding:18px 20px 22px}
+.k{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--c)}.big{font:22px/1.15 var(--serif);margin:8px 0}.who{color:var(--mut);font-size:14px}
+.met{display:inline-block;margin-top:10px;background:var(--c);color:#fff;font:600 12px var(--sans);padding:4px 10px;border-radius:99px}
+.yr{position:relative;padding-left:120px;margin-bottom:30px}.yl{position:absolute;left:0;top:6px;font:44px var(--serif);color:var(--ink)}
+#rw{position:relative}#rw:before{content:"";position:absolute;left:96px;top:300px;bottom:0;width:2px;background:var(--line)}#rw:after{content:"";position:absolute;left:96px;top:300px;width:2px;height:calc((100% - 300px)*var(--p,0));background:var(--em)}
+.row{display:grid;grid-template-columns:1fr auto 96px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);position:relative;opacity:.25;transform:translateX(20px);transition:.5s}.row.on{opacity:1;transform:none}.row:hover .big{color:var(--c)}
+.row .dot{position:absolute;left:-30px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.row img{width:96px;height:66px;object-fit:cover;border-radius:10px;border:1.5px solid var(--ink)}.row .met{margin:0}
+.qt{margin:24px 0 0;padding:18px 22px;border-left:4px solid var(--c);background:#fbf7ec;border-radius:0 14px 14px 0;font:20px/1.35 var(--serif)}.qt cite{display:block;margin-top:10px;font:500 13px var(--sans);font-style:normal;color:var(--mut)}
+.ph2.lk{border-color:var(--ink)!important;color:var(--ink)!important}.ph2.lk:hover{background:var(--ink);color:var(--bg)!important}
+@media(max-width:860px){.tops{grid-template-columns:1fr}.yr{padding-left:0}.yl{position:static;margin-bottom:6px}#rw:before,#rw:after,.row .dot{display:none}.row{grid-template-columns:1fr}.row img{display:none}}
+.yl{z-index:1;background:var(--bg);padding:0 8px 4px 0}
+#body .ol .bt,#body .ol .sh{fill:none;stroke:var(--ink);stroke-width:calc(4.4px*var(--k,1))}
+#body .fl .bt{fill:#fffaf0}#body .fl .sh{fill:#1e3a2b}#body .fl .b{fill:#f4cdb3}#body .fl .a{stroke:#f4cdb3;stroke-width:34px}#body .ol .a{stroke-width:calc(34px + 4.4px*var(--k,1))}
+#body .fl .l{stroke:#2a7a55;stroke-width:46px}#body .ol .l{stroke-width:calc(46px + 4.4px*var(--k,1))}
+#body .swing{transform-box:view-box;transform-origin:268px 268px;animation:swing 3.6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+#body .eye{fill:var(--ink);transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}#body .es{fill:#fff}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#body .face path{stroke-width:calc(2.6px*var(--k,1))}#body .blush{opacity:.55}
+#body .collar{fill:none;stroke:var(--ink);stroke-width:calc(2px*var(--k,1));stroke-linejoin:round}
+#body .gshadow{fill:#1e3a2b;opacity:.1}
+#body #o-brain .org{fill:#f2b3c6;stroke-width:calc(2.4px*var(--k,1))}#body #o-brain .gy{stroke:#b0577a;stroke-width:calc(2px*var(--k,1));stroke-opacity:.9}
+#body .lung path{fill:#d6e8cf}
+
+#fig{position:absolute;inset:0;width:100%;height:100%}
+#grid path{stroke:#1e3a2b;stroke-opacity:.07;stroke-width:1;vector-effect:non-scaling-stroke}
+.lid{opacity:0;animation:blink 4.6s infinite}@keyframes blink{0%,94%,100%{opacity:0}95.5%,98%{opacity:1}}
+.lensbg{fill:#f6ecd8;stroke:#1e3a2b;stroke-width:3}.tick{stroke:#1e3a2b;stroke-width:1.6;fill:none}
+#fig .spark{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 80;animation:sp 2.8s linear infinite}@keyframes sp{from{stroke-dashoffset:86}to{stroke-dashoffset:-86}}
+#fig .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.05s infinite}
+#fig .fluid{fill:#58c2b5;animation:wave 2.6s ease-in-out infinite alternate}
+#fig .trace{fill:none;stroke:#d99a1e;stroke-width:3;stroke-dasharray:7 7;animation:flw 5s linear infinite}@keyframes flw{to{stroke-dashoffset:-140}}
+#fig .tip{fill:#e2ad2c;stroke:#1e3a2b;stroke-width:2;animation:tip 1.4s ease-in-out infinite}
+.inset{opacity:0}.ibox{fill:#fbf7ec;stroke:#1e3a2b;stroke-width:1.5}.ilab{font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.08em;fill:#5f6e62}.ilab2 text{font:500 10.5px 'JetBrains Mono',monospace;fill:#1e3a2b}
+.lead{stroke:#1e3a2b;stroke-width:1.2;stroke-dasharray:3 3;fill:none}.leaddot{fill:#1e3a2b}
+.sig{fill:none;stroke:#c43a52;stroke-width:2;stroke-linejoin:round}
+.rrow path{stroke:#7d5bb8;stroke-width:2}.rrow{animation:rr 3s linear infinite}@keyframes rr{0%,100%{opacity:1}50%{opacity:.35}}
+.readout{position:absolute;right:clamp(14px,2.5vw,36px);bottom:22px;font:500 10.5px 'JetBrains Mono',monospace!important;letter-spacing:.12em;color:var(--mut)}
+.reg{position:absolute;width:18px;height:18px;border-color:rgba(30,58,43,.35);border-style:solid;border-width:0;pointer-events:none}.r1{left:18px;top:74px;border-left-width:1.5px;border-top-width:1.5px}.r2{right:18px;top:74px;border-right-width:1.5px;border-top-width:1.5px}.r3{left:18px;bottom:18px;border-left-width:1.5px;border-bottom-width:1.5px}.r4{right:18px;bottom:18px;border-right-width:1.5px;border-bottom-width:1.5px}
+#pans .pan{background:#fbf7ec;border:1.5px solid var(--ink);border-radius:18px;padding:28px 30px 24px;box-shadow:6px 6px 0 var(--ink);width:min(40vw,520px)}
+#pans .pan h1{font-size:clamp(44px,5.4vw,84px);margin:16px 0 14px}#pans .pan h2{font-size:clamp(40px,4.4vw,68px);margin:12px 0 10px}#pans .pan p{font-size:16.5px;color:#33493c}
+#pans .hint{margin-top:18px}
+.tags{margin-top:16px;border-top:1.5px solid var(--ink)}.tag{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center;transition:padding .25s}
+.tag .h{font:19px/1.2 var(--serif);grid-column:1}.tag .o{grid-column:1;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}.tag .ar{grid-column:2;grid-row:1/3;font-size:18px;color:var(--c);transition:transform .25s}.tag:hover{padding-left:8px}.tag:hover .ar{transform:translateX(4px)}
+@media(max-width:860px){#pans .pan{left:12px;right:12px;width:auto;bottom:14px;top:auto;transform:none;padding:18px;max-height:56vh;overflow:auto}#pans .pan h1{font-size:40px}#pans .pan h2{font-size:34px}.tag .h{font-size:16px}.readout,.reg{display:none}}
+
+.bh{font-size:clamp(46px,6vw,96px);text-transform:uppercase;margin:12px 0 10px}
+.grp{margin-top:46px}.gh{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:18px}.gh svg{width:34px;height:34px}.gh h3{font:30px var(--serif);margin:0;color:var(--c)}.gh span{color:var(--mut);font-size:14px;margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tile{background:#fbf7ec;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;animation:tin .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*70ms)}@keyframes tin{from{opacity:0;transform:translateY(18px)}}
+.tile:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:7px 7px 0 var(--c)}.tile img,.tile .ph3{width:100%;height:170px;object-fit:cover;border-bottom:1.5px solid var(--ink);display:block}.ph3{background:var(--c);display:grid;place-items:center}.ph3 svg{width:70px;height:70px;opacity:.9}
+.tb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}.tk{font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}.tb b{font:21px/1.15 var(--serif);font-weight:400}.tt{font-size:13.5px;color:var(--mut)}.to{align-self:flex-start;background:var(--c);color:#fff;font:600 11.5px var(--sans);padding:3px 10px;border-radius:99px;margin-top:4px}
+.pnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}.pnav a{border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;margin-left:8px;transition:.2s}.pnav a:hover{background:var(--ink);color:var(--bg)}.pnav>a{margin-left:0}
+#card .pc{max-width:920px;margin:0 auto}#proj .wrap{max-width:1180px}
+.pbw{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;margin:22px 0 6px;background:#fbf7ec}.pbw div{padding:16px 18px;border-right:1px solid var(--line)}.pbw div:last-child{border-right:0}.pbw span{font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}.pbw p{margin:6px 0 0;font-size:15.5px;line-height:1.45}
+.pubs{margin-top:70px}.pubs h2{font-size:clamp(36px,4vw,56px);text-transform:uppercase;margin:8px 0 14px}.pub{display:grid;grid-template-columns:120px 1fr;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.pr{grid-row:1/3;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--em);padding-top:4px}.pt{font:19px/1.25 var(--serif)}.pv{color:var(--mut);font-size:14px}a.pub:hover .pt{color:var(--em)}
+@media(max-width:860px){.pbw{grid-template-columns:1fr}.pbw div{border-right:0;border-bottom:1px solid var(--line)}.pub{grid-template-columns:1fr}.pr{grid-row:auto}}
+
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.pose{width:clamp(120px,16vw,210px);height:auto;margin-bottom:-10px;animation:bob2 3.4s ease-in-out infinite}@keyframes bob2{50%{transform:translateY(-6px)}}
+.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.flag{background:#fbf7ec;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:tin .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i)*80ms)}.flag:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--c)}
+.flag img{width:100%;height:210px;object-fit:cover;border-bottom:1.5px solid var(--ink)}.fb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}.fb b{font:23px/1.15 var(--serif);font-weight:400}.fb p{margin:2px 0;font-size:14.5px;color:#33493c}
+.rest{border-top:1.5px solid var(--ink)}.rrow2{display:grid;grid-template-columns:84px 1fr auto 24px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .25s;animation:tin .45s both;animation-delay:calc(var(--i)*50ms)}.rrow2:hover{padding-left:8px}.rrow2:hover b{color:var(--c)}
+.rrow2 img,.rrow2 .sw{width:84px;height:58px;object-fit:cover;border-radius:10px;border:1.5px solid var(--ink)}.rrow2 .sw{display:block;background:var(--c);opacity:.85}.rrow2 b{display:block;font:20px/1.2 var(--serif);font-weight:400}.rrow2 .ar{color:var(--c);font-size:18px}
+@media(max-width:860px){.flags{grid-template-columns:1fr}.rrow2{grid-template-columns:60px 1fr 20px}.rrow2 .to{display:none}.rrow2 img,.rrow2 .sw{width:60px;height:44px}.pose{width:110px}}
+.phead h1{font-size:clamp(54px,7.5vw,118px);text-transform:uppercase;margin:14px 0 18px;line-height:.95}.phead h1 em{color:var(--em)}
+
+.pc .sub{margin:22px 0 0;padding:16px 18px;border:1.5px solid var(--ink,#1f3a2c);border-radius:14px;background:#fffaf0;scroll-margin-top:120px;transition:box-shadow .6s}.pc .sub h3{margin:0 0 6px;font-family:'DM Serif Display',serif;font-size:22px;color:var(--c)}.pc .sub ul{margin:0}.pc .sub.hl{box-shadow:0 0 0 4px var(--c)}.icard .mono{display:block;font-size:11px;margin:-4px 0 6px}
+
+.vdg{background:#fffaf0;border:1.5px solid #1f3a2c;border-radius:16px;padding:8px}.vdg .vl{font:600 15px 'JetBrains Mono',monospace;fill:#2f6b4f;letter-spacing:.06em}.vdg .vb{font:600 17px Outfit;fill:#fff}.vdg .vs{font:14px Outfit;fill:#4a5c52}.vdg .vc{font:26px 'DM Serif Display';fill:#1f3a2c}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:28px 0 8px}.story h3{font-family:'DM Serif Display',serif;font-size:21px;margin:0 0 6px;color:var(--c)}.story p{margin:0;line-height:1.6}@media(max-width:700px){.story{grid-template-columns:1fr}}
+.top3 img.logo{object-fit:contain;background:#fff;padding:34px}.rrow2 img[src*="logo"]{object-fit:contain;background:#fff}
+
+.plate{display:grid;grid-template-columns:1fr minmax(240px,340px) 1fr;gap:clamp(16px,3vw,48px);align-items:center;margin:44px 0}.pfig{position:relative;padding:20px 0;text-align:center}.pfig img{width:100%;display:block;filter:drop-shadow(0 20px 24px rgba(60,45,20,.15))}.figl{position:absolute;left:0;right:0;bottom:-6px;font-size:10px;letter-spacing:.14em;color:var(--mut)}
+.pcol{display:flex;flex-direction:column;gap:26px}.cl{position:relative;padding:14px 16px;border:1.5px solid var(--ink,#1f3a2c);border-radius:12px;background:#fffaf0}.cl .mono{display:block;font-size:10px;color:var(--em);margin-bottom:4px}.cl b{font:500 16px/1.35 Outfit,sans-serif}
+.pcol.L .cl::after,.pcol.R .cl::before{content:'';position:absolute;top:50%;width:clamp(16px,3vw,48px);border-top:1.5px dashed var(--ink,#1f3a2c)}.pcol.L .cl::after{left:100%}.pcol.R .cl::before{right:100%}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start;margin-top:30px}.how{padding-left:20px;margin:12px 0 0}.how li{margin:0 0 14px;line-height:1.5}.how b{font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;display:block}
+@media(max-width:860px){.plate{grid-template-columns:1fr}.pcol.L .cl::after,.pcol.R .cl::before{display:none}.pfig{order:-1;max-width:300px;margin:0 auto}.ab2{grid-template-columns:1fr}}
+.ab2{margin-bottom:70px}
+
+.ds .dshead{display:flex;justify-content:space-between;border-top:3px solid var(--ink,#1f3a2c);border-bottom:1px solid var(--ink,#1f3a2c);padding:8px 0;margin-top:10px}
+.dsh{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#1f3a2c);border-bottom:1.5px solid var(--ink,#1f3a2c);padding-bottom:6px}
+.dsgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:start}
+.spec{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.spec td{padding:9px 4px;border-bottom:1px dashed #b9ad92;vertical-align:top}.spec td:first-child{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);width:40%}
+.pinout{margin-top:18px;background:#fffaf0;border:1.5px solid var(--ink,#1f3a2c);border-radius:18px;padding:18px;position:relative;background-image:linear-gradient(#efe6d2 1px,transparent 1px),linear-gradient(90deg,#efe6d2 1px,transparent 1px);background-size:28px 28px}
+#pinsvg{width:100%;display:block}#pinsvg .pk{font:28px 'DM Serif Display',serif;fill:#1f3a2c}#pinsvg .pk2{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.14em;fill:#5b6b60}
+#pinsvg .pl{stroke:#1f3a2c;stroke-width:3}#pinsvg .pf{stroke:#2a7a55;stroke-width:3;stroke-dasharray:4 12;animation:pflow 1s linear infinite;opacity:0}#pinsvg .dpin.out .pf{animation-direction:reverse}#pinsvg .pd{fill:#c9b98f;stroke:#1f3a2c;stroke-width:2}
+#pinsvg .pn{font:600 12px 'JetBrains Mono',monospace;fill:#5b6b60}#pinsvg .pt{font:600 15px 'JetBrains Mono',monospace;fill:#1f3a2c;letter-spacing:.04em;transition:fill .2s}
+#pinsvg .dpin{cursor:pointer}#pinsvg .dpin:hover .pf,#pinsvg .dpin.on .pf{opacity:1}#pinsvg .dpin.on .pt,#pinsvg .dpin:hover .pt{fill:#c43a52}#pinsvg .dpin.on .pd{fill:#c43a52}
+@keyframes pflow{to{stroke-dashoffset:-16}}
+.pincap{margin:6px auto 0;max-width:560px;text-align:center;min-height:86px}.pincap .mono{font-size:10px;color:#c43a52}.pincap b{display:block;font:24px 'DM Serif Display',serif;margin:4px 0}.pincap p{margin:0;color:var(--mut)}
+.pinlist{display:none}.pinlist p{margin:8px 0;font-size:15px}.pinlist p .mono{display:inline-block;width:24px;color:#c43a52}
+.feat{list-style:none;padding:0;margin:12px 0 0}.feat li{padding:10px 0 10px 26px;position:relative;border-bottom:1px dashed #b9ad92;line-height:1.5}.feat li::before{content:'✓';position:absolute;left:2px;color:var(--em);font-weight:700}.feat b{font-weight:600}
+.errata{margin-top:12px;border:2px solid #c43a52;border-radius:12px;padding:6px 16px;transform:rotate(-.6deg);background:#fff6f2}.errata div{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed #e3b7b7}.errata div:last-child{border:0}.errata .mono{color:#c43a52;font-size:11px;padding-top:3px}.errata p{margin:0}.errata i{color:var(--mut)}
+.order{margin:60px 0 20px;background:#1f3a2c;color:#f3ecdc;border-radius:20px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}.order h2{font-size:clamp(36px,5vw,64px);margin:12px 0 6px;color:#f3ecdc}.order p{margin:0;opacity:.85}.order .bt{border-color:#f3ecdc;color:#f3ecdc}.order .bt.p{background:#f3ecdc;color:#1f3a2c}
+@media(max-width:760px){.dsgrid{grid-template-columns:1fr}#pinsvg .pt,#pinsvg .pn{display:none}.pincap{display:none}.pinlist{display:grid;gap:14px;margin-top:10px}}
+
+.room{display:grid;grid-template-columns:.55fr 1.45fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:30px}.room .pol{max-width:300px}
+.shelfwrap{position:relative;background:#fffaf0;border:1.5px solid var(--ink,#1f3a2c);border-radius:20px;padding:14px}
+#shelf{width:100%;display:block}#shelf .obj{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}#shelf .obj:hover{transform:translateY(-8px) rotate(-2deg)}#shelf .obj.on{transform:translateY(-12px) scale(1.05)}
+#shelf .nt{font:28px serif;fill:#2a7a55}#shelf .tm{font:700 9px 'JetBrains Mono',monospace;fill:#1f3a2c}
+#shelf .obj:not(.on){animation:bob 4s ease-in-out infinite}#shelf .obj:nth-child(odd){animation-delay:-2s}@keyframes bob{50%{transform:translateY(-2px)}}
+.snote{position:relative;margin:14px auto 0;max-width:520px;background:#fff3b0;border:1.5px solid var(--ink,#1f3a2c);padding:18px 22px;transform:rotate(-1.2deg);box-shadow:0 12px 24px rgba(60,45,20,.12)}.snote .tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(201,164,106,.6);transform:rotate(3deg)}.snote .mono{font-size:10px;color:#c43a52}.snote b{display:block;font:26px 'DM Serif Display',serif;margin:4px 0}.snote p{margin:0}
+.snote.pop{animation:snp .4s cubic-bezier(.3,1.6,.5,1)}@keyframes snp{from{transform:rotate(-6deg) scale(.9);opacity:.4}}
+@media(max-width:760px){.room{grid-template-columns:1fr}.room .pol{margin:0 auto;max-width:220px}}
+
+.shelf2{position:relative;border-radius:14px;overflow:hidden}.shelf2 .sbg{width:100%;display:block}
+.shelf2 .so{position:absolute;transform:translateX(-50%);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.shelf2 .so.deco{cursor:default}
+.shelf2 .so img{width:100%;display:block;transform-origin:50% 100%}.shelf2 .so .f2{position:absolute;inset:0;opacity:0;transition:opacity .15s}.shelf2 .so.alt .f2{opacity:1}.shelf2 .so.alt .f1{opacity:0}
+.shelf2 .so:not(.deco):hover{transform:translateX(-50%) translateY(-6px) rotate(-2deg)}.shelf2 .so.on{transform:translateX(-50%) translateY(-8px) scale(1.06)}
+.shelf2 .so.alt .f2{animation:wig .5s ease}@keyframes wig{30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+.shelf2 .so.deco img{animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg)}}
+.shelfwrap{background:#f8f3e8}
+/* --- no white cards: everything sits on the background --- */
+.icard,.stn a,.demo,.top3,.qt,#pans .pan,.tile,.pbw,.flag,.pc .sub,.vdg,.cl,.pan[data-ch],.shelfwrap,.pinout,.errata{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.icard,.stn a,.top3,.pc .sub,.flag,.tile{border:1px solid var(--line)!important}
+.qt{border:0!important;border-left:3px solid var(--em)!important;border-radius:0!important}
+.sklist button:hover{background:rgba(30,58,43,.06)!important}
+#pans .pan{border:0!important;padding-left:0!important}
+@media(max-width:860px){#pans .pan{background:rgba(243,236,220,.9)!important}}
+/* name: one color, green underline across the whole name */
+.pan h1.nm{color:var(--ink)}
+.pan h1.nm::after{content:"";display:block;width:min(100%,9.2em);height:.16em;margin-top:.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 25 2 50 7 T 100 7 T 150 7 T 198 5' fill='none' stroke='%232a7a55' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+/* demos: outer on the background, inner screen solid forest */
+.demo{color:var(--ink)!important;border:1px solid var(--line)!important}
+.demo .dh b{color:var(--cc)}.demo button.btn{color:var(--ink)!important;border-color:var(--line)!important;background:transparent}.demo button.btn.on{background:var(--cc)!important;color:#fff!important;border-color:var(--cc)!important}
+.demo .dn,.demo label{color:var(--mut)!important}
+/* cursor: small ink ring that fills green on clickable things */
+#cur{display:block!important;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid var(--ink)!important;background:transparent;mix-blend-mode:normal!important}
+#cur.big{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important;border-color:var(--em)!important;background:rgba(42,122,85,.12)!important}
+.vdg{border:0!important;padding:0!important}
+/* ---- seamless: no box outlines anywhere ---- */
+.icard,.stn a,.top3,.pc .sub,.flag,.tile,.demo{border:0!important;box-shadow:none!important;background:transparent!important}
+.demo{padding:0!important}
+.icard{padding:20px 4px!important;border-top:2px solid var(--c)!important;border-radius:0!important}
+.top3{border-radius:0!important}.top3 img{border-radius:18px}
+.pc .sub{padding:0!important;margin:26px 0 0!important;border-radius:0!important}
+.pc .sub h3{margin-bottom:6px}
+/* ---- about ---- */
+.ahero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,80px);align-items:center}
+.ahero h1{font-size:clamp(54px,7vw,110px);line-height:.95;margin:14px 0 22px}
+.ahero p{font-size:18px;line-height:1.65;color:#33493c;max-width:36em;margin:0 0 14px}
+.arch{position:relative;justify-self:center;width:min(100%,340px)}
+.arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 14px 14px}
+.arch:before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1.5px solid var(--em);border-radius:999px 999px 14px 14px;z-index:-1}
+.shelfzone{margin-top:clamp(60px,8vw,110px);text-align:center}
+.shint{color:var(--mut)}
+.shelf2{max-width:980px;margin:16px auto 0;overflow:visible!important;border-radius:0!important}
+.snote{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;margin:8px auto 0!important;max-width:560px;min-height:110px;padding:0!important}
+.snote .mono{color:var(--em)!important}
+.snote b{font-size:30px!important}
+.snote p{color:#33493c}
+@media(max-width:860px){.ahero{grid-template-columns:1fr}.arch{width:min(70%,280px)}}
+/* lightbox */
+.lbox{position:fixed;inset:0;z-index:9999;background:rgba(20,32,25,.97);display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lbox.on{opacity:1;pointer-events:auto}
+.lbox figure{margin:0;text-align:center}
+.lbox img{max-width:min(86vw,1400px);max-height:80vh;display:block;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.lbox figcaption{color:#e9e0cb;margin-top:12px}
+.lbox button{color:#f3ecdc;font:300 44px var(--serif);width:56px;height:56px;border-radius:50%;transition:background .2s}
+.lbox button:hover{background:rgba(255,255,255,.1)}
+.lbox .lx{position:absolute;top:18px;right:22px;font-size:36px}
+/* polaroid lightbox */
+.lbox figure{background:#fffdf7;padding:16px 16px 60px;border-radius:3px;box-shadow:0 40px 90px rgba(0,0,0,.45);position:relative;transform:rotate(-2deg) scale(.6) translateY(40px);opacity:0;transition:transform .5s cubic-bezier(.25,1.5,.45,1),opacity .3s}
+.lbox.on figure{transform:rotate(-2deg) scale(1);opacity:1}
+.lbox figure.flip{animation:polflip .45s cubic-bezier(.25,1.5,.45,1)}
+@keyframes polflip{0%{transform:rotate(3deg) scale(.85) translateY(20px);opacity:.3}100%{transform:rotate(-2deg) scale(1);opacity:1}}
+.lbox img{max-width:min(78vw,1200px)!important;max-height:72vh!important;border-radius:0!important;box-shadow:none!important}
+.lbox figcaption{position:absolute;left:0;right:0;bottom:18px;color:#1e3a2b!important;font:italic 20px var(--serif)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
+/* wobbly underline */
+.pan h1.nm::after{animation:wob 3.2s ease-in-out infinite;transform-origin:left center}
+@keyframes wob{0%,100%{transform:skewX(0) scaleY(1)}25%{transform:skewX(-6deg) scaleY(1.35)}50%{transform:skewX(0) scaleY(.75)}75%{transform:skewX(6deg) scaleY(1.25)}}
+
+/* about fun */
+.ahero h1{position:relative;display:inline-block}
+.spark{position:absolute;width:26px;height:26px;fill:#d99a1e;animation:tw 2.4s ease-in-out infinite}
+.spark.s1{right:-34px;top:-4px}.spark.s2{right:-12px;top:34px;width:16px;height:16px;fill:#c43a52;animation-delay:1.1s}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+mark.hl{background:linear-gradient(transparent 58%,rgba(217,154,30,.45) 58%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size 1s cubic-bezier(.3,.8,.3,1) .3s;padding:0 2px}
+mark.hl.in{background-size:100% 100%}
+.arch{transition:transform .3s ease-out;transform-style:preserve-3d}
+.sun{position:absolute;width:118px;height:118px;left:-46px;top:6px;animation:spin 22s linear infinite}
+.sun .rays path{stroke:#d99a1e;stroke-width:5;stroke-linecap:round}
+.sun circle{fill:#f2c14e;stroke:#1e3a2b;stroke-width:2}
+.sun text{font:700 8.6px var(--sans);letter-spacing:.18em;fill:#1e3a2b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.peek{position:absolute;width:42%;right:-20%;bottom:-6%;transform-origin:50% 100%;animation:peek 5s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:rotate(0)}8%{transform:rotate(-5deg)}16%{transform:rotate(3deg)}24%{transform:rotate(0)}}
+.squig{display:block;width:min(560px,80%);height:26px;margin:clamp(60px,8vw,100px) auto 0}
+.squig path{fill:none;stroke:var(--em);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.6s ease}
+.squig.in path{stroke-dashoffset:0}
+.shelfzone{margin-top:20px!important}
+.shelf2 .so.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%,100%{translate:0 0}40%{translate:0 -10px}}
+.mnote{position:absolute;top:0;font:20px var(--serif);color:#2a7a55;pointer-events:none;animation:note 1.6s ease-out forwards}
+@keyframes note{0%{transform:translateY(0) rotate(-10deg);opacity:0}20%{opacity:1}100%{transform:translateY(-60px) rotate(12deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sun,.peek,.spark,.shelf2 .so.hop{animation:none!important}}
+@media(max-width:860px){.sun{width:84px;height:84px;left:-20px}.peek{right:-10%}}
+.arch img.peek{width:44%;aspect-ratio:auto;object-fit:contain;border-radius:0;right:-22%;bottom:-4%}
+.sun{overflow:visible}.sun .rays path{stroke-width:4}
+
+/* calm cursor v2 */
+#cur{width:14px!important;height:14px!important;margin:-7px 0 0 -7px!important;border:1.5px solid var(--cc2,#2a7a55)!important;background:transparent!important;border-radius:99px!important;display:flex!important;align-items:center;justify-content:center;transition:width .25s cubic-bezier(.3,1.4,.5,1),height .25s,margin .25s,background .25s,border-color .25s!important}
+#cur span{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .15s;white-space:nowrap}
+#cur.big{width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;background:color-mix(in srgb,var(--cc2,#2a7a55) 14%,transparent)!important}
+#cur.lab{width:58px!important;height:26px!important;margin:-13px 0 0 -29px!important;background:var(--cc2,#2a7a55)!important;border-color:var(--cc2,#2a7a55)!important}
+#cur.lab span{opacity:1}
+
+/* sun + peek + tilt back */
+.arch{transition:transform .35s ease-out}
+.sun{position:absolute;width:118px;height:118px;left:-46px;top:6px;animation:spin 26s linear infinite;overflow:visible}
+.sun .rays path{stroke:#d99a1e;stroke-width:4;stroke-linecap:round}
+.sun circle{fill:#f2c14e;stroke:#1e3a2b;stroke-width:2}
+.sun text{font:700 8.6px var(--sans);letter-spacing:.18em;fill:#1e3a2b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arch img.peek{position:absolute;width:44%;aspect-ratio:auto;object-fit:contain;border-radius:0;right:-22%;bottom:-4%;transform-origin:50% 100%;animation:peek 6s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:rotate(0)}6%{transform:rotate(-5deg)}12%{transform:rotate(3deg)}18%{transform:rotate(0)}}
+@media(max-width:860px){.sun{width:84px;height:84px;left:-20px}.arch img.peek{right:-10%}}
+/* ecg blip cursor */
+#cur .blip{width:0;height:12px;opacity:0;transition:width .2s,opacity .15s}
+#cur .blip path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+#cur.lab{width:auto!important;min-width:58px;padding:0 10px;gap:6px;margin:-13px 0 0 -40px!important}
+#cur.lab .blip{width:24px;opacity:1}
+#cur.lab .blip path{animation:blip 1s linear infinite}
+@keyframes blip{0%{stroke-dashoffset:60}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+
+/* cursor v3: ring + tiny icon */
+#cur .blip{display:none!important}
+#cur span{font:500 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+#cur.lab{width:28px!important;min-width:0!important;height:28px!important;padding:0!important;margin:-14px 0 0 -14px!important}
+</style></head><body class="r-home"><div class="shade"></div>
+<nav class="topnav"><a class="lg" href="#/">Sancia</a><a class="l" href="#/" data-r="home">Home</a><a class="l" href="#/skills" data-r="skills">Skills</a><a class="l" href="#/experience" data-r="exp">Experience</a><a class="l" href="#/projects" data-r="proj">Projects</a><a class="l" href="#/about" data-r="about">About</a></nav>
+<main>
+<section class="route" id="home"><div id="track"><div class="stage"><svg id="fig" aria-label="Cartoon of Sancia with x-ray views of the brain, heart, hands and bladder"></svg><div id="pans"></div><nav class="prog" id="prog"></nav><div class="scrollcue" id="cue">SCROLL ↓</div><div class="readout mono" id="readout"></div><i class="reg r1"></i><i class="reg r2"></i><i class="reg r3"></i><i class="reg r4"></i></div></div></section>
+<section class="route" id="skills"><div class="wrap"><div class="phead"><div><div class="mono">Skills</div><h1>Skills</h1><p class="lead">Pick a skill to see where I used it. Click a project to open it.</p></div><img class="pose" src="img/me-think.png" alt="Cartoon Sancia thinking"></div><div class="skl"><div class="sklist" id="sklist"></div><div class="table" id="table"></div></div></div></section>
+<section class="route" id="exp"><div class="wrap"><div class="mono">Experience</div><h1>Experience</h1><p class="lead">Three highlights, then everything by year. Click anything for the full story.</p><div class="route-wrap" id="rw"><div id="stns"></div></div></div></section>
+<section class="route" id="proj"><div class="wrap" style="padding-top:100px"><div id="card"></div></div></section>
+<section class="route" id="about"><div class="wrap">
+<div class="ahero"><div class="atxt"><div class="mono">About</div><h1>Hi, I'm Sancia.</h1>
+<p>I study biomedical engineering at the University of Minnesota, with a minor in computer science, and I graduate in May 2027. I've always been fascinated by <mark class="hl">how the body works</mark>. I grew up wanting to be a doctor, then fell in love with the math and science underneath it. To me, learning means understanding how something works at a deep level. Just knowing that it works isn't enough for my brain. That's hard on complex projects where you can't know everything, but it's also what lets me carry what I know into new problems.</p>
+<p>Outside of school, I'm outside. <mark class="hl">Sunshine is my life</mark>, and I go a little crazy if I've been indoors too long. I read, take photos, and recently got into bouldering.</p></div>
+<div class="arch"><img src="img/sancia.jpg" alt="Sancia"><svg class="sun" viewBox="0 0 120 120"><defs><path id="sc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1 -98 0"/></defs><g class="rays"><path d="M60 20V27" transform="rotate(0 60 60)"/><path d="M60 20V27" transform="rotate(30 60 60)"/><path d="M60 20V27" transform="rotate(60 60 60)"/><path d="M60 20V27" transform="rotate(90 60 60)"/><path d="M60 20V27" transform="rotate(120 60 60)"/><path d="M60 20V27" transform="rotate(150 60 60)"/><path d="M60 20V27" transform="rotate(180 60 60)"/><path d="M60 20V27" transform="rotate(210 60 60)"/><path d="M60 20V27" transform="rotate(240 60 60)"/><path d="M60 20V27" transform="rotate(270 60 60)"/><path d="M60 20V27" transform="rotate(300 60 60)"/><path d="M60 20V27" transform="rotate(330 60 60)"/></g><circle cx="60" cy="60" r="27"/><text><textPath href="#sc">BME · CS MINOR · MAY 2027 · </textPath></text></svg><img class="peek" src="img/me-wave.png" alt=""></div></div>
+<svg class="squig" viewBox="0 0 600 30" preserveAspectRatio="none"><path d="M4 15 Q 34 2 64 15 T 124 15 T 184 15 T 244 15 T 304 15 T 364 15 T 424 15 T 484 15 T 544 15 T 596 15"/></svg><div class="shelfzone"><div class="mono shint">A few things about me. Click the shelf.</div>
+<div id="shelf" class="shelf2"><img class="sbg" src="img/shelf/shelf.png" alt=""><div class="so" data-k="books" style="left:17.6%;bottom:65.77%;width:14.5%"><img class="f1" src="img/shelf/books2.png" alt=""></div><div class="so" data-k="bake" style="left:38.6%;bottom:65.77%;width:16%"><img class="f1" src="img/shelf/bake.png" alt=""><img class="f2" src="img/shelf/bake2.png" alt=""></div><div class="so" data-k="audio" style="left:59.4%;bottom:65.77%;width:11.91%"><img class="f1" src="img/shelf/headphones.png" alt=""><img class="f2" src="img/shelf/headphones2.png" alt=""></div><div class="so" data-k="camera" style="left:79.8%;bottom:65.77%;width:15.5%"><img class="f1" src="img/shelf/camera.png" alt=""><img class="f2" src="img/shelf/camera2.png" alt=""></div><div class="so" data-k="hike" style="left:17.72%;bottom:23.39%;width:18.59%"><img class="f1" src="img/shelf/boot.png" alt=""><img class="f2" src="img/shelf/boot2.png" alt=""></div><div class="so" data-k="climb" style="left:39.75%;bottom:23.39%;width:13.51%"><img class="f1" src="img/shelf/chalk.png" alt=""><img class="f2" src="img/shelf/chalk2.png" alt=""></div><div class="so" data-k="lists" style="left:60.82%;bottom:23.39%;width:11.58%"><img class="f1" src="img/shelf/notepad.png" alt=""><img class="f2" src="img/shelf/notepad2.png" alt=""></div><div class="so deco" style="left:80.46%;bottom:23.39%;width:15.87%"><img class="f1" src="img/shelf/plant.png" alt=""></div></div>
+<div class="snote" id="snote"><span class="mono" id="snk">&nbsp;</span><b id="snt">&nbsp;</b><p id="snp">&nbsp;</p></div></div>
+</div></section>
+<div id="lbox" class="lbox" aria-hidden="true"><button class="lx" aria-label="Close">×</button><button class="lp" aria-label="Previous">‹</button><figure><img id="lbimg" alt="Photo by Sancia"><figcaption class="mono" id="lbcap"></figcaption></figure><button class="ln" aria-label="Next">›</button></div>
+</main>
+<footer><div><div class="mono">Get in touch</div><h2><a href="https://www.linkedin.com/in/sancia-mary-jerold-wilson/" target="_blank" rel="noopener">Say hello →</a></h2></div><div class="mono" style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/sancia-mary-jerold-wilson/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sancia-jw/" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=VbxxRpIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://docs.google.com/document/d/1VAAfpDyTHvUmXqEBLkRzjs0b96KPb-Q3bzSGhY5aoV0/edit?usp=sharing" target="_blank" rel="noopener">CV ↗</a><a href="mailto:sancia.jw@gmail.com">sancia.jw@gmail.com</a></div></footer>
+<div class="grain"></div>
+<script>const SYS={heart:{n:'Heart',c:'var(--heart)',h:'#ff3d68',d:'Measuring, modeling and testing the cardiovascular system, from wearable signals to heart-valve delivery systems and grafts.'},
+brain:{n:'Brain & behavior',c:'var(--brain)',h:'#a17bff',d:'Hardware and analysis for studying the nervous system: deep brain stimulation, mouse behavior rigs, and intracranial pressure.'},
+move:{n:'Movement & hands',c:'var(--move)',h:'#ffb020',d:'Sensing how people move, so surgical skill can be measured and coached.'},
+uro:{n:'Urology',c:'var(--uro)',h:'#2ad4c2',d:'Benchtop models that test whether clinical fluid systems are safe.'}};
+const P=[
+{id:'ecg',s:'heart',kind:'Research',t:'Ejection fraction from wearable ECG + SCG',role:'First author · Python, signal processing, ML',dt:'Fall 2025 – Fall 2026',mentor:'Mentor: Dr. Shivaram Poigai Arunachalam',img:'fiducials',
+sum:'Can we estimate heart function without imaging it? I built a pipeline that turns synchronized wearable ECG and seismocardiography (chest vibrations from the heartbeat) into an estimate of left-ventricular ejection fraction.',
+b:['Built the full machine-learning pipeline on a public dataset of 100 patients: raw-signal processing, cardiac timing-event detection, feature engineering and model benchmarking.','Best model (Gaussian process regression) reached a held-out MAE of 5.4 EF points.','First-author paper and poster at the 2026 ASME Design of Medical Devices Conference.','Built a heart-sound (PCG) timing pipeline and showed that timing features from 30-second recordings still carry a significant EF signal (permutation p = 0.005).'],
+sk:['Python','Machine learning','Signal processing','Statistics'],tools:'Python, Gaussian process regression, wearable ECG/SCG',team:'Independent project, with co-authors on the paper',
+links:[['Paper (ASME DMD 2026)'],['Poster'],['Code (GitHub)']],gal:[['poster','Presenting the poster at the Design of Medical Devices Conference.'],['ecgscg-diagram','Two signals, one question: heart function.']],note:'Dataset: public ECG+SCG dataset (Yang et al.).'},
+{id:'mri',s:'heart',kind:'Research',t:'Cardiac MRI segmentation',role:'Lead researcher · U-Net, image decomposition',dt:'Summer 2026 – Present',mentor:'Mentor: Dr. Shivaram Poigai Arunachalam',img:'mri-seg',
+sum:'Does breaking an image into frequency-like bands before training help a U-Net segment the four chambers of the heart? I tested it on 105 cine MRIs, and the answer turned out to be no.',
+b:['Tested multiscale image decomposition (EMD/BEMD, FABEMD, Gaussian bands) as preprocessing for 4-chamber segmentation on 105 patients. It did not help: removing fine-scale detail hurt the thin LV myocardium.','Found a scaling error that had invalidated early experiments, then redesigned the training recipe to raise test Dice from 0.880 to 0.900 (0.903 ensembled).'],
+sk:['Python','Machine learning','Image segmentation'],tools:'Python, U-Net, 5-structure segmentation',team:'Independent project',links:[['Code (GitHub)'],['Report']],gal:[['mri-seg','Cine image, predicted segmentation mask and overlay.']]},
+{id:'vascudyne',s:'heart',kind:'Industry',t:'Vascudyne: test system for a tissue-engineered graft',role:'R&D Engineering Intern · St. Paul, MN',dt:'June – August 2026',mentor:'Tissue-engineered heart valves and vessels',img:'v-tank',
+sum:'A tissue-engineered bypass graft has no established regulatory category, so nobody had written the test plan. I owned that plan and built the system that runs it.',
+b:['Independently owned the test strategy for a novel tissue-engineered vascular graft, translating FDA meeting feedback into test requirements and the data needed to advance toward clinical trials.','Designed and built a bend-fatigue test system end to end: selected components, built the moving bend mechanism, and led characterization studies to tune a pulsatile flow loop to target physiological pressures.','Developed the associated test and measurement methods, including Python software for curve analysis, and completed its software validation.','Led a shipping-validation study, redesigning the experiment after analyzing inconsistent temperature-logger data.','Designed custom fixtures in CAD, produced parts on a resin 3D printer, and built the project\'s business case and reimbursement strategy from clinical and market literature.','Authored the technical reports, test methods and validation reports for all of this work.'],
+sk:['CAD & fixture design','3D printing','Motion control','Python','Software validation','Test method development','FDA-facing test strategy','Technical reports','Benchtop modeling'],tools:'CAD, resin 3D printing, Python, pulsatile flow loop',team:'R&D team; I owned the bend-fatigue test strategy',links:[],
+story:true,gal:[['v-needs','One regulatory requirement became three test needs: bend fatigue, pulsatile durability, and clinical conditions with sterility.'],['v-tank','The bend system running in a temperature-controlled bath.'],['v-bench','Flow loop and instrumentation on the bench.'],['v-rods','Mechanism iterations: from steel rods to a linear rail with ball-bearing carriages.'],['v-rail','Linear motion stage detail.'],['v-ubend','Graft held in its bent configuration under test.']],
+gal2:[['v-auto','Automate everything? Track curvature over a week, but this needs more processing and validation.'],['v-manual','Try a manual tool: a spline and local radius fit.'],['v-lit','Back to the literature: a sliding-window circle fit for local curvature.'],['v-guard','Validate and guardband: known-radius standards, two operators, about 0.13 mm error, then a conservative fixture margin.']]},
+{id:'abbott',s:'heart',kind:'Industry',t:'Abbott: TAVR delivery system test methods',role:'R&D Engineering Co-op · Structural Heart, Plymouth, MN',dt:'May – December 2025',mentor:'TAVR delivery systems',
+sum:'Transcatheter heart valves are delivered through long catheters, and every claim about them needs a validated test. I developed and validated several of those tests.',
+b:['Developed and validated vacuum-based air-ingress and aspiration test methods for TAVR delivery systems in alignment with ISO 10555, including custom fixture design, risk-based test planning and statistical analysis. Both methods are now part of the product\'s design-verification flow.','Redesigned a marker-band placement process and fixture, reducing positional tolerance from 0.20 mm to 0.06 mm (70%) by eliminating key tolerance-stack-up contributors. Led the gauge R&R to validate the paired measurement tool.','Led catheter shaft column-strength design iterations, collaborating with suppliers to prototype concepts and defining a DOE to quantify performance improvements and system interactions.','Evaluated pressure-sensor integration for catheter-based systems using custom 3D-printed carriers and studies of signal reliability and filtering performance.','Produced SolidWorks assemblies, formal engineering drawings and verification documentation, and ran the studies that set test specifications.'],
+sk:['CAD & fixture design','3D printing','Tolerance analysis','Sensor integration','Statistics','Test method development','Design verification (ISO 10555)','Risk-based test planning'],tools:'SolidWorks, ISO 10555, gauge R&R, DOE, Windchill',team:'Structural Heart R&D',links:[],confidential:true,gal:[]},
+{id:'pacing',s:'heart',kind:'Project',t:'Ultrasound-powered pacing electrode',role:'Team member · Society of Women Engineers, sponsored by Medtronic',dt:'2024',mentor:'',
+sum:'Powering a pacing electrode wirelessly with ultrasound, so a pacemaker lead needs no battery of its own.',
+b:['Worked on wireless ultrasound power transfer to a pacing electrode: piezoelectric receiver, Schottky rectification, RC smoothing.','Explored circuit simulation in LTspice and PCB layout in KiCad; contributed to benchtop electrical debugging and system-level troubleshooting.'],sk:['PCB design (KiCad)','Circuit simulation (LTspice)','Benchtop debugging'],tools:'LTspice, KiCad, piezoelectric receiver',team:'SWE team project',links:[],gal:[]},
+{id:'netoff',s:'brain',kind:'Research',t:'Deep brain stimulation and willingness to exert effort',role:'Undergraduate researcher · MATLAB, mixed-effects models',dt:'January 2025 – Present',mentor:'Neural Netoff Laboratory · PI: Dr. Tay Netoff',
+sum:'Does deep brain stimulation change how willing Parkinson\'s patients are to exert cognitive effort, or how able they are? I built the analysis pipeline for a multi-year clinical study to find out.',
+b:['Built the lab\'s analysis pipeline, turning messy, inconsistently labeled patient session data from two cohorts into a clean, reproducible dataset in MATLAB.','Modeled how stimulation and medication affect willingness versus ability to exert cognitive effort (mixed-effects, signal-detection and discounting models).','Found that stimulation-ON sessions showed reduced willingness without a change in ability, and identified cohort and session-order confounds that limit causal interpretation. Proposed counterbalanced protocols for future collection.','Developing an image-registration workflow to map DBS activation regions onto patient anatomy from preoperative MRI and postoperative CT.','Preparing a manuscript for the Minnesota Undergraduate Research & Academic Journal (MURAJ).'],
+sk:['MATLAB','Statistics','Image registration'],tools:'MATLAB, mixed-effects models, MRI/CT registration',team:'Research lab; Dembny, Netoff',links:[['Manuscript (in preparation)']],gal:[],note:'No patient data is shown on this site.'},
+{id:'noel',s:'brain',kind:'Research',t:'Mouse neuroscience rigs',role:'Research engineer (volunteer) · mechanics, motion control, Arduino',dt:'January 2026 – Present',mentor:'Noel Laboratory · PI: Dr. Jean-Paul Noel',img:'noel-rig',
+sum:'Experiments on how mice perceive sound in motion need hardware that does not exist off the shelf. I define, build and integrate it.',
+b:['Defined, architected and built a 2 m moving-speaker rig for mouse auditory-motion experiments: assembled a belt-driven carriage from parts at 2 m scale, solved tensioning, and designed custom parts to carry a powered speaker on the rail.','Wired and integrated the speaker with the neural-recording system for synchronized stimulus delivery. Designed for speeds above 1 m/s with low acoustic noise.','Built a closed-loop "ghost touch" system in which running-wheel rotation drives a stepper stage that moves an air-puff nozzle along a mouse\'s back in real time (Bpod encoder, Python, Arduino).'],
+sk:['CAD & fixture design','Motion control','Arduino / ESP32','Python','Data acquisition'],tools:'Belt-driven rail, stepper stage, Arduino, Bpod, Python',team:'Noel Lab',links:[['Video']],gal:[['noel-rig','The 2 m rail under construction.'],['noel-setup','The rig in an experimental room.']]},
+{id:'icp',s:'brain',kind:'Project',t:'Low-cost intracranial pressure monitor',role:'Senior design · EVD patients in low-resource settings',dt:'September 2026 – May 2027',mentor:'With neurosurgeons and a global neurosurgery group',
+sum:'Pressure inside the skull is monitored today with equipment many hospitals cannot afford. Our senior design team is building a low-cost monitor for external ventricular drains.',
+b:['Developing a low-cost ICP monitoring system for external ventricular drains in low-resource settings, working directly with neurosurgeons and a global neurosurgery group to define clinical requirements.'],sk:['Sensor integration'],tools:'In progress',team:'Senior design team',links:[],gal:[]},
+{id:'smooth',s:'move',kind:'Project',t:'Smooth Operator laparoscopic trainer',role:'Led a team of 3 · ESP32, Python, Streamlit',dt:'Summer 2026',mentor:'IEEE FLEPS 2026 · MYOSA Master Award ($1,000)',img:'trainer',
+sum:'A low-cost trainer that measures how smoothly a trainee handles laparoscopic instruments, and coaches them in real time.',
+b:['Led a team of three from ideation through build of a low-cost laparoscopic skills trainer. Built the full physical system: hardware integration, sensor mounting, wiring and assembly.','Integrated inertial and proximity sensing to quantify motion smoothness, stability, precision, occlusion and task efficiency.','Developed ESP32 firmware streaming to a Python/Streamlit platform for real-time coaching, weighted scoring and longitudinal tracking.','Calibrated inexpensive sensors and converted noisy motion data into interpretable performance metrics, starting from a rule-based scoring system built from repeated-trial distributions.','Presented at IEEE FLEPS 2026 and won the MYOSA Master Award ($1,000).'],
+sk:['Arduino / ESP32','Sensor integration','Signal processing','Python','CAD & fixture design','Data acquisition'],tools:'ESP32, IMU and proximity sensors, Python, Streamlit',team:'Team of 3; I led and built the hardware',links:[['Demo video'],['Code (GitHub)'],['Paper / poster']],vid:true,gal:[['trainer','The trainer with ESP32 boards and instruments.'],['trainer-render','Render of the trainer with simulated tissue pads.']]},
+{id:'urology',s:'uro',kind:'Research',t:'Cystoscopy irrigation backflow model',role:'Directed research · benchtop modeling',dt:'December 2024 – June 2025',mentor:'UMN Department of Urology · Supervisor: Dr. Gerald Timm',
+sum:'During IV fluid shortages, could irrigation bags be safely reused between patients? I built a benchtop model to find out.',
+b:['Designed and built a benchtop cystoscopy irrigation model to test whether IV irrigation bags could be safely reused between patients, a potential source of major cost and waste savings.','Demonstrated that current systems have no inherent backflow protection and defined the pressure conditions under which contamination could occur, informing the need for a backflow-prevention valve.'],sk:['Benchtop modeling','Test method development'],tools:'Benchtop fluidics',team:'Urology research',links:[],gal:[]},
+{id:'anderson',s:'move',kind:'Role',t:'Student lab technician, Anderson Labs',role:'Anderson Student Innovation Labs, UMN',dt:'September 2026 – Present',mentor:'',hidden:true,sum:'',b:['Diagnose and repair 3D printers and fabrication equipment in a student design and prototyping lab.','Advise students on design, prototyping and fabrication for their own engineering projects.'],sk:['3D printing','CAD & fixture design'],tools:'',team:'',links:[],gal:[]}
+];
+const G=[['Design & fabrication','var(--move)',['CAD & fixture design','3D printing','Tolerance analysis','Motion control']],
+['Electronics & embedded','var(--uro)',['Arduino / ESP32','Sensor integration','PCB design (KiCad)','Circuit simulation (LTspice)','Data acquisition','Benchtop debugging']],
+['Software & analysis','var(--em)',['Python','MATLAB','Machine learning','Signal processing','Image segmentation','Image registration','Statistics','Software validation']],
+['Medical device development','var(--heart)',['Test method development','Design verification (ISO 10555)','Risk-based test planning','FDA-facing test strategy','Benchtop modeling','Technical reports']]];
+;(()=>{const S=(id,o)=>Object.assign(P.find(p=>p.id===id),o);
+S('vascudyne',{t:'Vascudyne: graft test strategy, start to finish',sum:'I was handed the FDA meeting notes for a tissue-engineered vascular graft and owned everything after that: what the bench could realistically prove, how to prove it, and the machine to prove it on.',
+b:['Owned the test strategy on my own. I turned FDA meeting notes into test requirements, set the scope of what the bench could realistically prove, and set specs from the literature, ISO standards and existing products.',
+'Designed and built the bend-fatigue system: chose and ordered the parts, designed custom parts in CAD, printed them in standard and biocompatible resin, and built the rest with power tools.',
+'Made three requirements work in one system: repeated bending, pulsatile flow at physiological pressures, and sterility. Ran the experiments that set the flow-loop pressures.',
+'Tried more than one approach, including dip-casting thin-walled silicone sleeves.',
+'Wrote the official test method, designed the experiment, produced the CAD models and drawings, and validated the software that measures the graft\'s bend.',
+'Validated the shipping protocol: mocked shipments, analyzed temperature-logger data, and redesigned the study when the data was inconsistent.',
+'Reviewed clinical and market literature for the product\'s business case.'],
+gal:[['v-tank','The bend system running in a temperature-controlled bath.'],['v-bench','Flow loop and instrumentation on the bench.'],['v-graft','Graft mounted in the system.']],gal2:[]});
+S('abbott',{sum:'Transcatheter heart valves are delivered through long catheters, and every claim about them needs a validated test. Over a 7-month co-op I built the fixtures, the test methods and the data behind them.',
+b:['Designed a new marker-band placement fixture and the measurement fixture to check it. Positional tolerance went from 0.20 mm to 0.06 mm (70% tighter).',
+'Wrote its test method, ran the gauge R&R and a process-capability study, tested marker-band thicknesses with clinical engineering, and folded physician feedback into a component review.',
+'Developed and validated vacuum-based air-ingress and aspiration test methods aligned with ISO 10555. Both are now part of the product\'s design-verification flow.',
+'Led column-strength design iterations on the catheter shaft with suppliers, and defined a DOE to measure the improvement.',
+'Produced SolidWorks assemblies, engineering drawings, technical reports and verification documentation.'],
+sk:['CAD & fixture design','Tolerance analysis','Statistics','Test method development','Design verification (ISO 10555)','Risk-based test planning','Technical reports'],
+gal:[['abbott-sign','Last stretch of the co-op, Structural Heart R&D, Plymouth.']],gal2:[],
+quote:['Sancia independently led several high-impact projects, including developing and executing new test methods, authoring technical reports, and collaborating cross-functionally with design, quality, and V&V teams.','Tyler Govek, Staff R&D Engineer at Abbott, who managed her directly']});
+S('ecg',{links:[['Paper (ASME DMD 2026)','https://asmedigitalcollection.asme.org/BIOMED/proceedings/DMD2026/89435/V001T01A007/1233431'],['Google Scholar','https://scholar.google.com/citations?user=VbxxRpIAAAAJ&hl=en']],
+b:['Built the full pipeline: filtering, beat segmentation on ECG R-peaks, aortic-opening and closing detection, and about 90 candidate features cut to the top 30.',
+'The hard part was finding what actually carried the signal. I compared engineered features, PCA, ICA and raw signals across regression models.',
+'Best model (Gaussian process regression) reached a test MAE of 5.43 EF points. Error grew at low EF, where the data had only 15 patients below 45%.',
+'First author of 12, with Mayo Clinic collaborators. Paper and poster at the 2026 ASME Design of Medical Devices Conference.',
+'Built a heart-sound (PCG) timing pipeline and showed that timing features from 30-second recordings still carry a significant EF signal (permutation p = 0.005).'],
+gal:[['dmd-me','With the poster at DMD 2026.'],['ecgscg-diagram','Two signals, one question: heart function.']]});
+S('mri',{b:['Tested multiscale image decomposition (EMD/BEMD, FABEMD, Gaussian bands) as preprocessing for 4-chamber segmentation on 105 patients. It did not help: removing fine detail hurt the thin LV wall.',
+'Found a scaling error that had invalidated early experiments, then redesigned the training recipe to raise test Dice from 0.880 to 0.900 (0.903 ensembled).',
+'Learned to build, tune and debug U-Nets and to run controlled experiments on limited compute.']});
+S('netoff',{links:[['Symposium abstract','https://ugresearch.umn.edu/presentation-opportunities/fall-symposium/2026/sancia-mary-jerold-wilson']],
+sum:'Does deep brain stimulation change how willing Parkinson\'s patients are to exert mental effort, or how able they are? I built the analysis for a multi-year clinical study to find out.',
+b:['Turned messy, inconsistently labeled session data from 15 patients into a clean, reproducible dataset in MATLAB.',
+'Modeled willingness (COGED subjective value) and ability (n-back d′) with linear mixed-effects models.',
+'Found lower willingness in stimulation-ON sessions with no change in ability. Then found the catch: only 4 patients were tested both ways, always OFF first, so the effect disappears once session order is modeled.',
+'Proposed counterbalanced protocols for future data collection.',
+'Presented at the University of Minnesota Fall 2026 Undergraduate Research Symposium.']});
+S('urology',{sum:'Only about 10% of an irrigation bag gets used in a cystoscopy, and the rest is thrown away. Could bags be reused between patients during IV fluid shortages? I built a benchtop model to test the first risk: backflow.',
+b:['Built a benchtop irrigation model with a real flexible cystoscope, a dyed "bladder" bag and bags set at measured heights.',
+'Showed the system has no built-in backflow protection. Flow direction depends only on which bag is higher: backflow appeared when the bladder side rose to 100 cm against an 85 cm saline bag.',
+'Showed that hanging the bag 150 cm above the bladder would prevent visible backflow in theory, but that ORs and clinics can\'t guarantee that height. Recommended quantitative contamination testing as the next step.']});
+S('pacing',{role:'Team of 11 · Society of Women Engineers, sponsored by Medtronic',b:['Worked on wireless ultrasound power for a pacing electrode: piezoelectric receiver, Schottky rectification and RC smoothing.','Did much of the benchtop electrical debugging and system-level troubleshooting, and worked in LTspice and KiCad.']});
+S('smooth',{links:[['Demo video (v1 prototype)','https://www.youtube.com/watch?v=8DlVRPeJ-Rw'],['GitHub','https://github.com/sancia-jw/']],gal:[['smooth-team','Team Precision in Practice at IEEE FLEPS 2026.'],['trainer','The trainer with ESP32 boards and instruments.'],['trainer-render','Render of the trainer with simulated tissue pads.']]});
+S('noel',{gal:[['noel-rig','The 2 m rail under construction.'],['noel-setup','The rig in an experimental room.']]});
+})();
+/* one-liners: what each project shows for each skill */
+const SKB={
+'CAD & fixture design':{abbott:'Designed the marker-band placement and measurement fixtures in SolidWorks.',vascudyne:'Designed every custom part of the bend rig in CAD.',noel:'Designed the parts that carry a powered speaker on a 2 m rail.',smooth:'Designed the trainer body and sensor mounts.',anderson:'Help students turn sketches into printable parts.'},
+'3D printing':{vascudyne:'Printed rig parts in standard and biocompatible resin.',anderson:'Keep the lab\'s printers running for everyone else.'},
+'Tolerance analysis':{abbott:'Cut a tolerance stack from 0.20 mm to 0.06 mm.'},
+'Motion control':{vascudyne:'Built the moving mechanism that bends the graft.',noel:'Belt-driven carriage above 1 m/s; a stepper stage driven by a running wheel.'},
+'Arduino / ESP32':{noel:'Arduino control for the closed-loop air-puff stage.',smooth:'ESP32 firmware streaming live motion data.'},
+'Sensor integration':{smooth:'Inertial and proximity sensors that score hand motion.'},
+'PCB design (KiCad)':{pacing:'Explored board layout in KiCad.'},
+'Circuit simulation (LTspice)':{pacing:'Explored the rectifier circuit in LTspice.'},
+'Data acquisition':{noel:'Synced the speaker with the neural-recording system.',smooth:'Streamed sensor data into a live dashboard.'},
+'Benchtop debugging':{pacing:'Hunted down electrical faults on the bench.'},
+'Python':{ecg:'Whole EF pipeline, from raw signal to model.',mri:'U-Net training and controlled experiments.',vascudyne:'Curve-analysis software for the bend rig.',noel:'Python control for the closed-loop rig.',smooth:'Streamlit coaching app and scoring.'},
+'MATLAB':{netoff:'Cleaned two cohorts of patient data into one dataset.'},
+'Machine learning':{ecg:'Benchmarked regressors; GPR hit 5.43 EF-point MAE.',mri:'Raised U-Net Dice from 0.880 to 0.900.'},
+'Signal processing':{ecg:'Filtered ECG and SCG and found aortic opening and closing.',smooth:'Turned noisy IMU data into smoothness scores.'},
+'Image segmentation':{mri:'Segmented all four heart chambers on 105 cine MRIs.'},
+
+'Statistics':{ecg:'Permutation tests and cross-validation.',netoff:'Mixed-effects models, and found the session-order confound.',abbott:'Gauge R&R and process capability.'},
+'Software validation':{vascudyne:'Validated the software that measures graft bending.'},
+'Test method development':{abbott:'Two test methods now in design verification.',vascudyne:'Wrote the official bend-fatigue test method.',urology:'Designed a dye test for backflow.'},
+'Design verification (ISO 10555)':{abbott:'Air-ingress and aspiration methods aligned with ISO 10555.'},
+'Risk-based test planning':{abbott:'Planned tests around the riskiest failure modes.'},
+'FDA-facing test strategy':{vascudyne:'Turned FDA meeting notes into a full test plan.'},
+'Benchtop modeling':{vascudyne:'Pulsatile flow loop at physiological pressures.',urology:'A benchtop cystoscopy irrigation model.'},
+'Technical reports':{abbott:'Reports and verification docs for every method.',vascudyne:'Test method, reports and validation records.'}};
+;(()=>{const S0=(id,x)=>Object.assign(P.find(p=>p.id===id),x);
+P.push({id:'reviews',s:'heart',kind:'Research',t:'Co-authored reviews: AI in cardiac and pulmonary diagnostics',role:'Co-author · with Mayo Clinic collaborators',dt:'2025 – 2026',hidden:true,img:'',mentor:'',sum:'Four review articles on AI-enabled diagnostics, written with a multi-institution team.',b:['Sensors (2026): AI-enabled dielectric fingerprinting of arrhythmogenic substrates.','Life (2026): AI-enabled diagnostics using photoplethysmography (PPG), beyond SpO2 and heart rate.','Medical Sciences (2026): AI-enabled heart sound analysis for cardiac amyloidosis.','Journal of Clinical Medicine (2025): AI-enabled lung sound auscultation in interstitial lung disease.'],sk:[],tools:[],links:[['Google Scholar','https://scholar.google.com/citations?user=VbxxRpIAAAAJ&hl=en']],gal:[]});
+S0('abbott',{img:'abbott-sign'});const K={
+abbott:{'SolidWorks CAD':'Designed fixtures and assemblies in SolidWorks.','Engineering drawings':'Formal drawings for official design documentation.','Fixture design':'Marker-band placement and measurement fixtures.','Tolerance analysis':'Cut a tolerance stack from 0.20 to 0.06 mm.','Test method development':'Air-ingress and aspiration methods, validated.','Design verification (ISO 10555)':'Two methods now in design verification.','DOE':'Column-strength DOE on inner-catheter prototypes.','Gauge R&R & process capability':'Gauge R&R and capability study on the marker band.','Risk-based test planning':'Risk-based test plans for each method.','Working with clinicians':'Folded physician feedback into a component review.','Technical reports & docs':'Reports and verification docs for every method.'},
+vascudyne:{'SolidWorks CAD':'Designed the bend-rig parts in SolidWorks.','Engineering drawings':'Formal drawings for the official test documentation.','Fixture design':'Custom fixtures for the bend rig.','Resin & FDM printing':'Parts in standard and biocompatible resin.','Electromechanical assembly':'Assembled the bending mechanism.','Motion control':'A mechanism that bends the graft, cycle after cycle.','Software validation':'Validated the software that measures the bend.','Test method development':'Official test methods with drawings.','DOE':'DOE written into the test methods.','FDA-facing test strategy':'Turned FDA meeting notes into the test plan.','Benchtop clinical modeling':'Pulsatile flow at physiologically relevant pressures.','Technical reports & docs':'Test method, drawings and validation reports.','Literature review':'Specs from literature, ISO standards and existing products.'},
+ecg:{'Python':'The whole EF pipeline, raw signal to model.','Machine learning':'Benchmarked regressors; GPR worked best.','Signal processing':'Found aortic opening and closing in SCG beats.','Scientific writing':'First-author paper, ASME DMD 2026.','Posters & talks':'Poster at the Design of Medical Devices Conference.'},
+mri:{'Python':'U-Net training and controlled experiments.','Machine learning':'Reworked the training recipe: Dice 0.880 to 0.900.','Image segmentation':'Four heart chambers on 105 cine MRIs.'},
+netoff:{'MATLAB':'Cleaned messy session data into one dataset.','Mixed-effects modeling':'Modeled willingness and working memory across DBS states.','Posters & talks':'Poster at the UMN research symposium.'},
+noel:{'SolidWorks CAD':'Designed the speaker carriage parts in SolidWorks.','Fixture design':'Custom parts to carry a speaker on a 2 m rail.','Electromechanical assembly':'Belt-driven carriage built at 2 m scale.','Motion control':'Fast, quiet speaker motion; a stepper stage driven by a running wheel.','Arduino / ESP32':'Arduino control for the closed-loop air-puff stage.','Python':'Closed-loop control code.','Data acquisition':'Synced the speaker with neural recording.'},
+smooth:{'SolidWorks CAD':'Designed the trainer and sensor mounts in SolidWorks.','Electromechanical assembly':'Wired and assembled the trainer.','Arduino / ESP32':'ESP32 firmware streaming live motion data.','Sensor integration':'An IMU and a light sensor that score tool control.','Signal processing':'Turned noisy motion data into smoothness scores.','Python':'Streamlit app for live coaching and tracking.','Data acquisition':'Real-time streaming from trainer to dashboard.','Posters & talks':'Presented at IEEE FLEPS 2026.'},
+pacing:{'LTspice':'Explored the rectifier circuit.','KiCad':'Explored board layout.','Benchtop debugging':'Hunted down electrical faults on the bench.'},
+icp:{'Working with clinicians':'Defining requirements with neurosurgeons.'},
+urology:{'Benchtop clinical modeling':'A benchtop cystoscopy irrigation model.','Test method development':'A dye test that shows when backflow happens.','Working with clinicians':'Directed research in the Department of Urology.'},
+anderson:{'Resin & FDM printing':'Keep the lab\'s printers running for everyone.'}};
+Object.keys(SKB).forEach(k=>delete SKB[k]);P.forEach(p=>{const m=K[p.id]||{};p.sk=Object.keys(m);Object.entries(m).forEach(([s,l])=>{(SKB[s]=SKB[s]||{})[p.id]=l})});
+G.length=0;G.push(['Hardware & fabrication','',['SolidWorks CAD','Engineering drawings','Fixture design','Tolerance analysis','Resin & FDM printing','Electromechanical assembly','Motion control']],
+['Electronics & embedded','',['Arduino / ESP32','Sensor integration','Data acquisition','Benchtop debugging','LTspice','KiCad']],
+['Software & analysis','',['Python','MATLAB','Machine learning','Signal processing','Image segmentation','Mixed-effects modeling']],
+['Test & quality','',['Test method development','Design verification (ISO 10555)','DOE','Gauge R&R & process capability','Software validation','Risk-based test planning']],
+['Clinical & regulatory','',['FDA-facing test strategy','Working with clinicians','Benchtop clinical modeling','Technical reports & docs']],
+['Research & communication','',['Scientific writing','Literature review','Posters & talks']]);
+})();
+const PBW={abbott:['Every claim about a heart-valve delivery catheter needs a validated test, and a key marker band was placed too loosely.','New placement and measurement fixtures, plus validated air-ingress and aspiration test methods.','Tolerance went from 0.20 to 0.06 mm, and two of my methods are now in design verification.'],
+vascudyne:['A tissue-engineered graft with no regulatory category had no test plan, only FDA meeting notes.','The test strategy, and a bend-fatigue system with pulsatile flow that stays sterile.','An official test method, a validated system and the data path toward clinical trials.'],
+ecg:['Ejection fraction is measured with imaging that is expensive and occasional.','A pipeline that estimates EF from wearable ECG and chest vibrations (SCG).','Clinically promising error and a first-author paper at ASME DMD 2026.'],
+mri:['Does splitting an MRI into frequency bands help a U-Net segment the heart?','Controlled experiments across decomposition methods on 105 patients.','It didn\'t help. Then I found a bug and redesigned the recipe to beat the baseline.'],
+netoff:['Does deep brain stimulation change how willing Parkinson\'s patients are to exert mental effort?','A clean dataset and mixed-effects models separating willingness from ability.','A preliminary effect, a confound that limits it, and a better protocol for next time.'],
+noel:['Experiments on how mice hear moving sound need hardware that doesn\'t exist off the shelf.','A 2 m moving-speaker rig and a closed-loop "ghost touch" stage.','Rigs integrated with the lab\'s neural recording.'],
+smooth:['Laparoscopic skill is usually judged by eye.','A low-cost trainer with motion sensors and a live coaching app.','Presented at IEEE FLEPS 2026 and won the MYOSA Master Award.'],
+urology:['Most of each irrigation bag is thrown away. Could bags be reused between patients?','A benchtop irrigation model with a real cystoscope and dyed "bladder" fluid.','The system has no built-in backflow protection, and the height that prevents it isn\'t practical.'],
+icp:['Intracranial pressure monitors are out of reach for many hospitals.','A low-cost monitor for external ventricular drains, with neurosurgeons.','Early stage, 2026–2027.'],
+pacing:['Pacemaker leads could be powered wirelessly.','Ultrasound power transfer to a pacing electrode, on a team of 11.','Benchtop circuits debugged and working toward the system.']};
+;(()=>{const S=(id,x)=>Object.assign(P.find(p=>p.id===id),x);
+S('vascudyne',{img:'',logo:'vascudyne-logo',sum:'Vascudyne\'s tissue-engineered CABG graft needed a test strategy built from FDA meeting feedback. I owned it, from the meeting notes to a working test system.',story:[
+['From FDA feedback to a test strategy','I owned the test strategy for the graft, starting from the FDA meeting notes. I turned them into test requirements, set the scope of the testing, and set specs from the literature, ISO standards and existing products.'],
+['Bending, flow and sterility in one system','The hardest part was integrating three requirements in one system: repeated bending, pulsatile flow at physiologically relevant pressures, and sterility. I ran the pressure experiments for the flow loop, chose the parts, and designed custom parts in CAD, printed in standard and biocompatible resin.'],
+['Test methods and validation','I wrote the official test methods with engineering drawings and a DOE, and validated the software that measures the graft\'s bend.'],
+['Shipping study','I validated the shipping protocol with mock shipments and temperature-logger data, and redesigned the study when the data was inconsistent.']],subs:[
+['system','CABG graft test system',['Owned the test strategy on my own: turned FDA meeting notes into test requirements, set the scope of what a bench test could realistically prove, and set specs from the literature, ISO standards and existing products.',
+'Designed and built one system that does three things at once: bends the graft cycle after cycle, runs pulsatile flow through it at physiologically relevant pressures, and keeps it sterile.',
+'Chose and ordered the parts, designed custom parts in SolidWorks, printed them in standard and biocompatible resin, and built the rest with power tools.',
+'Put together the pulsatile flow system that drives physiologically relevant flow through the grafts, and ran the pressure experiments that set its conditions.',
+'Split the work into separate official test methods, and wrote them with the engineering drawings and the DOE.',
+'Validated the software that measures how far the graft bends.']],
+['shipping','Shipping temperature study',['Validated the shipping protocol: mocked shipments, analyzed temperature-logger data, and redesigned the study when the data was inconsistent.']],
+['business','Business case',['Reviewed clinical and market literature for the product\'s business case.']]]});
+S('abbott',{subs:[
+['marker','Marker-band placement',['Designed a new marker-band placement fixture and a measurement fixture to check it, with SolidWorks drawings for both. Positional tolerance went from 0.20 mm to 0.06 mm.',
+'Wrote and validated the measurement test method, and ran the gauge R&R and a process-capability study.',
+'Tested marker-band thicknesses with clinical engineering and folded physician feedback into a component review.']],
+['ingress','Air-ingress and aspiration test methods',['Developed and validated vacuum-based air-ingress and aspiration test methods aligned with ISO 10555, with SolidWorks drawings for the test fixtures. Validation meant collected data, statistics, and a tech report in design verification.','Both methods are now part of the product\'s design-verification flow.']],
+['column','Catheter column strength',['Led column-strength design iterations on the catheter shaft with suppliers, and defined a DOE to measure the improvement.','Presented the column-strength work to upper management.']],
+['docs','Documentation',['Wrote test methods, method-validation reports, specification-setting reports, technical reports and component reviews for this work.']]]});
+S('netoff',{subs:[
+['effort','Willingness vs. ability analysis',['Turned messy, inconsistently labeled session data from 15 patients into a clean, reproducible dataset in MATLAB.',
+'Modeled willingness (COGED subjective value) and ability (n-back d′) with linear mixed-effects models.',
+'Found lower willingness in stimulation-ON sessions with no change in ability. Then found the catch: only 4 patients were tested both ways, always OFF first, so the effect disappears once session order is modeled.',
+'Proposed counterbalanced protocols for future data collection, and presented at the UMN Fall 2026 Undergraduate Research Symposium.']],
+['dbs','Mapping stimulation in the brain (planned)',['Planned for next semester: registering each patient\'s preoperative MRI to their postoperative CT in a DBS imaging app, then mapping their stimulation settings onto that anatomy.','The goal: see which activated regions line up with adverse and positive effects.']]]});
+S('noel',{subs:[
+['speaker','Moving-speaker rig',['Defined, architected and built a 2 m moving-speaker rig for mouse auditory-motion experiments: a belt-driven carriage at 2 m scale, tensioning solved, and custom SolidWorks parts to carry a powered speaker on the rail.','Wired and integrated the speaker with the neural-recording system for synchronized stimulus delivery, designed for speeds above 1 m/s with low acoustic noise.']],
+['ghost','"Ghost touch" stage',['Built a closed-loop system in which running-wheel rotation drives a stepper stage that moves an air-puff nozzle along a mouse\'s back in real time (Bpod encoder, Python, Arduino).']]]});
+S('netoff',{gal:[['netoff-poster','Poster at the UMN Fall 2026 Undergraduate Research Symposium. Click to enlarge.']]});S('ecg',{gal:[['dmd-poster','The DMD 2026 poster. Click to enlarge.'],['dmd-me','With the poster at DMD 2026.']]});S('urology',{dt:'Freshman year, 2023 – 2024'});S('mri',{dt:'Summer 2026'});S('ecg',{dt:'Fall 2025 – Present'});
+P.forEach(p=>{if(p.subs)p.b=p.subs.flatMap(s=>s[2])});
+})();
+const SS={abbott:{'SolidWorks CAD':'marker','Engineering drawings':'marker','Fixture design':'marker','Tolerance analysis':'marker','Gauge R&R & process capability':'marker','Test method development':'ingress','Design verification (ISO 10555)':'ingress','DOE':'column','Technical reports & docs':'docs','Risk-based test planning':'ingress'},
+vascudyne:{'Literature review':'business'},noel:{'Arduino / ESP32':'ghost','Python':'ghost'}};
+const subOf=(id,k)=>{const p=P.find(q=>q.id===id);if(!p||!p.subs)return '';return (SS[id]||{})[k]||p.subs[0][0]};
+
+PBW.vascudyne=['A tissue-engineered CABG graft needed a bench test strategy, starting from FDA meeting notes.','The test strategy, and one system that bends the graft under pulsatile flow while keeping it sterile.','Official test methods with drawings and a DOE, and validated bend-measurement software.'];
+;(()=>{const S=(id,x)=>Object.assign(P.find(p=>p.id===id),x);
+['icp','pacing','anderson','urology','smooth','mri','noel','ecg','netoff','abbott'].forEach(k=>{delete PBW[k]});
+P.find(p=>p.id==='netoff').sk=P.find(p=>p.id==='netoff').sk.filter(x=>x!=='Image registration');
+P.find(p=>p.id==='icp').sk=P.find(p=>p.id==='icp').sk.filter(x=>x!=='Sensor integration');
+
+S('abbott',{sum:'A 7-month co-op on a transcatheter heart valve delivery system: fixtures, test methods and the data behind them.',story:[
+['A marker band that needed a tighter fit','The old way of placing the marker band had a looser tolerance than the next development stage needed. A new placement fixture and a measurement fixture, both drawn up in SolidWorks, brought positional tolerance from 0.20 mm to 0.06 mm. The measurement test method went through a gauge R&R and a process-capability study, and marker-band thicknesses were tested with clinical engineering, with physician feedback folded into a component review.'],
+['Column strength, with suppliers','New prototype inner-catheter designs meant working with suppliers, who pushed back on layer thicknesses and on how thick a metal braid could be. Inner-catheter column strength mattered for the delivery system\'s balloon-withdrawal function, a complex interaction across many parts of the system, so the experiments had to be designed carefully around the other factors and the limits on how much column strength could help. It was time-critical, and the work was presented to upper management.'],
+['Two air-ingress tests, built on a bubble flask','One test checks whether, under vacuum conditions in the heart, air from inside the system could leak into the body. The other asks what amount of air leaking in under vacuum is acceptable for preparing the device. Both apply a vacuum with an inflator/deflator and measure with a bubble flask, and both are aligned with ISO 10555.'],
+['Making a leak repeatable','The leak was mocked with faulty O-ring seals, and it was hard to make an O-ring faulty by the same amount every time over a couple of hours. Validation meant collecting the data, running statistics on it, and writing a tech report as part of design verification. Both methods are now part of the product\'s design-verification flow.'],
+['The paperwork behind it','Test methods, method-validation reports, specification-setting reports, technical reports and component reviews.']]});
+
+S('ecg',{sum:'Estimating ejection fraction from a small wearable patch that records ECG and chest vibrations, with no imaging.',story:[
+['The question','Ejection fraction is normally read from an echo. This project asks how far a wearable can get, using open data from 100 valvular-disease patients who wore a Shimmer 3 patch recording ECG and 3-axis SCG/GCG, with echo EF as the answer key.'],
+['The pipeline','Bandpass filtering, NeuroKit2, R-peak segmentation, and aortic opening and closure detection to get PEP and LVET. About 90 features were cut to the top 30 with a rank-based method, and models were scored with 5-fold cross-validation. The hardest signal-processing part was extracting enough features that were not redundant.'],
+['What came out','The best model, Gaussian process regression, reached a test MAE of 5.43 EF points (R² 0.34); most regressors landed between 5 and 6. Error was larger at low EF, where only 15 patients were below 45%. A neural net did not beat the simple regressor.'],
+['Next','Neural nets on bigger datasets, more low-EF patients, and heart-sound (PCG) timing. A first-author paper and poster at the 2026 ASME Design of Medical Devices Conference, with Mayo Clinic coauthors.']]});
+
+S('netoff',{sum:'Does deep brain stimulation change how willing Parkinson\'s patients are to exert mental effort? Analysis of 15 patients, presented at the UMN Fall 2026 Undergraduate Research Symposium.',story:[
+['The question','To understand how existing DBS settings affect perceived cognitive effort, as a step toward future neuromodulation therapies for motivation.'],
+['The data','15 Parkinson\'s patients with DBS. Each session had an n-back task and then the COGED effort-discounting task, under clinician-set DBS and medication states. The data was messy, as real data is, and became one clean dataset in MATLAB.'],
+['What it showed','Willingness to exert effort was lower with DBS on (p = 0.001), with no detectable change in working memory. Only 4 patients were tested both ways, always off first, so once session order was modeled the effect was lost (p = 0.11) and stimulation could not be separated from fatigue. Preliminary, and the next step is counterbalanced order.'],
+['Planned next semester','Mapping stimulation onto anatomy: registering each patient\'s preoperative MRI to their postoperative CT in a DBS imaging app.']]});
+
+S('mri',{sum:'Does splitting an image into frequency-like bands before training help a U-Net segment the four chambers of the heart? Tested on 105 cine MRIs.',story:[
+['The idea','Multiscale image decomposition (EMD/BEMD, FABEMD, Gaussian bands) as preprocessing for four-chamber segmentation.'],
+['What happened','It did not help: removing fine detail hurt the thin LV wall. The lesson was to research more before assuming EMD would help, because U-Nets already learn well amid noise.'],
+['What came out of it','A reworked training recipe that raised test Dice from 0.880 to 0.900 (0.903 ensembled), and practice building, tuning and debugging U-Nets with controlled experiments on limited compute.']],b:['Tested multiscale image decomposition (EMD/BEMD, FABEMD, Gaussian bands) as preprocessing for 4-chamber segmentation on 105 patients. It did not help: removing fine detail hurt the thin LV wall.','Reworked the training recipe to raise test Dice from 0.880 to 0.900 (0.903 ensembled).','Built, tuned and debugged U-Nets and ran controlled experiments on limited compute.']});
+
+S('smooth',{sum:'A low-cost laparoscopic trainer that scores how smoothly a trainee moves a tool and coaches them live. MYOSA Master Award ($1,000), presented at IEEE FLEPS 2026.',story:[
+['Three stages','A task course in three stages: Approach (a mock tool tip through a long tube like a trocar port, then over and under two poles), Stable Hover (hold an object over a light sensor for 2 seconds), and Target (replace the object, press the red button).'],
+['The tool and sensors','A MYOSA ESP32 board and an MPU6050 IMU on a 3D-printed ergonomic mock tool with a long shaft, an APDS9960 in ambient-light mode to detect when the target is covered, an OLED for coaching cues, and green and red buttons.'],
+['What "smooth" means','Gyro magnitude for wobble, a jerk proxy for abrupt motion, and tilt for axis control, combined into a score out of 100. The thresholds came from calibration: runs labeled good, okay or bad, then statistics on them. It is a proof of concept, not a clinical tool.'],
+['The coach','C++ firmware as a state machine, and a Streamlit dashboard over USB serial with live coaching cues like "Slow down" and "Hold steady", trial review, history and calibration tabs.']],links:[['Demo video (v1 prototype)','https://www.youtube.com/watch?v=8DlVRPeJ-Rw'],['GitHub repo','https://github.com/sancia-jw/myosa-laparoscopic-trainer']]});
+
+S('noel',{sum:'Hardware for mouse neuroscience experiments, built to work with an existing recording system.',story:[
+['The moving speaker','A 2 m rail with a belt-driven carriage carries a speaker so mice can hear sound move. Tensioning a system that long was the hardest part, and a belt tensioner fixed it. A wobbly table and integration with the existing system were trickier, and integration is still being fixed.'],
+['Ghost touch','An air puff moves along a mouse\'s back according to the mouse\'s own input on a Lego running wheel, using a stepper stage, a Bpod encoder, Python and Arduino.']]});
+
+S('urology',{sum:'A hurricane damaged a factory, saline bags ran short, and only a small fraction of an irrigation bag is used per cystoscopy. Could bags be reused between patients?',story:[
+['The question','Reusing irrigation bags between patients during a fluid shortage, and whether it could be done safely.'],
+['A benchtop model','A real flexible cystoscope, a dyed "bladder" bag, and bags set at measured heights.'],
+['What it showed','The system has no built-in backflow protection: flow direction depends only on which bag is higher, and backflow appeared when the bladder side rose to 100 cm against an 85 cm saline bag. Hanging the bag 150 cm up would prevent visible backflow in theory, but clinics cannot guarantee that.'],
+['The next question','Even with no backflow, microbes can still travel, so no visible backflow does not mean no contamination. Quantitative contamination testing was the recommended next step.']]});
+
+S('pacing',{sum:'A team project on powering a pacing electrode wirelessly with ultrasound.'});
+S('icp',{sum:'Senior design, very early: a low-cost intracranial pressure monitor for external ventricular drains in low-resource settings, with neurosurgeons and a global neurosurgery group.',b:['Senior design project on low-cost ICP monitoring for external ventricular drains in low-resource settings, working with neurosurgeons and a global neurosurgery group to define clinical requirements.']});
+S('anderson',{sum:'Keeping a student lab\'s printers running and helping students with their own builds.',story:[
+['What students ask','Printer troubleshooting, finding things in the lab, and help with slicing.'],
+['The funniest failure','Huge blobs.']]});
+})();
+;(()=>{const S=(id,x)=>Object.assign(P.find(p=>p.id===id),x);
+S('vascudyne',{sum:'Vascudyne\'s tissue-engineered CABG graft needed a bench test strategy built from FDA meeting feedback. I owned it, from the meeting notes to a working test system.',story:[
+['Figuring out what to test','The graft is tissue engineered, somewhere between a biologic and a medical device, with a support structure like a stent on the outside of the vessel. The hard part early on was working out what the FDA wanted to see on the bench to supplement the animal data. That meant a lot of time in ASTM and ISO standards, the literature and existing products, and learning the physiology.'],
+['Bending, flow and sterility','The system had to bend the graft over and over, run pulsatile flow through it at physiologically relevant pressures, and keep it sterile. Bending and flow turned out not to conflict: in the body the graft bends and blood pressure is whatever it is, so pressure did not need to be held at exactly 120/80. Sterility was the real challenge, with moving parts, a 37 °C fluid bath and graft tissue that could not degrade. The fixes were a liquid antibiotic in the bath, keeping contact with the water to a minimum, and a justified limit on test duration, since the system could only be kept stable for so long.'],
+['Test methods and the bend measurement','The work became official test methods with engineering drawings and a DOE. The software that measures how far the graft bends was checked against ImageJ measurements and a calibrated curve mat, and it ended up pretty accurate.'],
+['Shipping study','A separate study showed that the current shipping setup, ice packs and all, keeps the grafts cold enough for transport to clinical studies. The temperature-logger data was inconsistent, so it took a couple of mock shipments.']],subs:[
+['system','CABG graft test system',['Owned the test strategy: turned FDA meeting notes into test requirements, set the scope, and set specs from the literature, ASTM and ISO standards, and existing products.',
+'Designed one system that bends the graft cycle after cycle, runs pulsatile flow through it at physiologically relevant pressures, and keeps it sterile at 37 °C.',
+'Kept it sterile with a liquid antibiotic in the bath, minimal contact with the water, and a justified limit on test duration.',
+'Chose and ordered the parts, designed custom parts in SolidWorks, printed them in standard and biocompatible resin, and built the rest with power tools.',
+'Put together the pulsatile flow system and ran the pressure experiments that set its conditions.',
+'Wrote the official test methods with engineering drawings and a DOE.',
+'Validated the bend-measurement software against ImageJ measurements and a calibrated curve mat.']],
+['shipping','Shipping temperature study',['Showed that the current shipping setup keeps the grafts cold enough for transport to clinical studies.','The temperature-logger data was inconsistent, so ran a couple of mock shipments to get a clear answer.']],
+['business','Business case',['Reviewed clinical and market literature for the product\'s business case.']]]});
+const ab=P.find(p=>p.id==='abbott');
+ab.subs=ab.subs.map(s=>s[0]==='ingress'?['ingress','Air-ingress and aspiration test methods',['Two vacuum test methods, aligned with ISO 10555: one checks whether air from inside the system can leak into the body under vacuum conditions in the heart, the other sets how much air leaking in under vacuum is acceptable for preparing the device.','Both apply a vacuum with an inflator/deflator and measure with a bubble flask. Drew the test fixtures in SolidWorks.','Mocked leaks with faulty O-ring seals, which were hard to make equally faulty from day to day.','Validated both: collected the data, ran the statistics, and wrote a tech report as part of design verification. Both are now in the product\'s design-verification flow.']]
+:s[0]==='column'?['column','Inner-catheter column strength',['Worked with suppliers on new prototype inner-catheter designs. They pushed back on layer thicknesses and on how thick a metal braid could be.','Column strength mattered for the delivery system\'s balloon-withdrawal function, so the DOE had to account for the other parts of the system and for how much column strength could actually help.','Presented the work to upper management.']]
+:s[0]==='marker'?['marker','Marker-band placement',['The old placement method\'s tolerance was looser than the next development stage needed.','Designed a new placement fixture and a measurement fixture to check it, with SolidWorks drawings for both. Positional tolerance went from 0.20 mm to 0.06 mm.','Wrote and validated the measurement test method, with a gauge R&R and a process-capability study.','Tested marker-band thicknesses with clinical engineering and folded physician feedback into a component review.']]:s);
+const nt=P.find(p=>p.id==='netoff');
+nt.subs=nt.subs.map(s=>s[0]==='effort'?['effort','Willingness vs. working memory',['Cleaned messy, inconsistently labeled session data from 15 patients into one reproducible dataset in MATLAB.','Modeled willingness to exert effort (COGED subjective value) and working memory (n-back d′) with linear mixed-effects models, with a random intercept per patient.','Willingness was lower with DBS on, with no detectable change in working memory. Only 4 patients were tested both ways, always off first, so the effect could not be separated from session order.','Suggested counterbalanced on/off order for future sessions. Poster at the UMN Fall 2026 Undergraduate Research Symposium.']]:s);
+S('noel',{subs:[
+['speaker','Moving-speaker rig',['A 2 m rail with a belt-driven carriage and custom SolidWorks parts that carry a powered speaker, for experiments on how mice hear moving sound.','Designed for speeds above 1 m/s with low acoustic noise.','Tensioning a rail that long was the hardest part; a belt tensioner fixed it. A wobbly table was its own problem.','Wired to sync with the lab\'s neural-recording system. Integration is still being worked out.']],
+['ghost','"Ghost touch" stage',['An air-puff nozzle moves along a mouse\'s back according to the mouse\'s own running on a Lego wheel.','Closed loop: a Bpod encoder reads the wheel, and Python and Arduino drive a stepper stage that moves the nozzle.']]]});
+S('smooth',{b:['Led a team of three. Scoped the three-stage task course and made the design, wiring and sensor decisions.','Mock tool with an MPU6050 IMU on a 3D-printed handle with a long shaft, an APDS9960 light sensor to detect when the target is covered, an OLED for cues and two buttons, on a MYOSA ESP32 board.','Scored rotation, abrupt motion and tilt into a score out of 100, with thresholds set from runs labeled good, okay or bad.','C++ firmware (PlatformIO) as a state machine, streaming over USB serial to a Streamlit dashboard for live coaching, trial review and history.','Presented at IEEE FLEPS 2026 and won the MYOSA Master Award ($1,000).']});
+S('ecg',{b:['Pipeline: bandpass filtering, NeuroKit2, R-peak beat segmentation, and aortic opening and closure detection for PEP and LVET.','About 90 candidate features, cut to the top 30, compared across regression models with 5-fold cross-validation.','Gaussian process regression did best: test MAE 5.43 EF points. Error was larger at low EF, with only 15 patients below 45%.','A heart-sound (PCG) timing pipeline showed that timing features from 30-second recordings still carry a significant EF signal (permutation p = 0.005).','First author, with Mayo Clinic coauthors. Paper and poster at the 2026 ASME Design of Medical Devices Conference.']});
+S('urology',{dt:'Freshman year, 2023 – 2024'});S('vascudyne',{gal:[]});
+P.forEach(p=>{if(p.subs)p.b=p.subs.flatMap(s=>s[2])});
+})();
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const byId=id=>P.find(p=>p.id===id),vis=P.filter(p=>!p.hidden);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HEX={heart:'#ff3d68',brain:'#a17bff',move:'#ffb020',uro:'#2ad4c2'};
+const STATS=[{pre:'',v:70,d:0,u:'%',t:'tighter marker-band placement tolerance (0.20 → 0.06 mm)',s:'Abbott',id:'abbott'},{pre:'',v:2,d:0,u:'',t:'test methods I developed, now in the product\'s design-verification flow',s:'Abbott',id:'abbott'},{pre:'~',v:.13,d:2,u:' mm',t:'validated bend-measurement error across radii and operators',s:'Vascudyne',id:'vascudyne'},{pre:'',v:5.4,d:1,u:'',t:'EF points held-out error from wearable ECG + SCG (n = 100)',s:'First-author paper',id:'ecg'},{pre:'',v:.9,d:3,u:'',t:'test Dice on 4-chamber cardiac MRI after I fixed a scaling error',s:'Cardiac MRI',id:'mri'},{pre:'>',v:1,d:0,u:' m/s',t:'carriage speed on a 2 m speaker rail, with low acoustic noise',s:'Noel Lab',id:'noel'}];
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* drawer */
+function drawer(){const d=document.createElement('div');d.id='dr';d.innerHTML='<div class="sc"></div><div class="pn"></div>';document.body.appendChild(d);$('.sc',d).onclick=closeD;addEventListener('keydown',e=>{if(e.key==='Escape')closeD()})}
+function closeD(){$('#dr').classList.remove('on')}
+function openP(id){const p=byId(id);if(!p)return;const c=HEX[p.s];const pn=$('#dr .pn');
+pn.innerHTML=`<button class="x" onclick="closeD()">Close ✕</button><div class="mono" style="color:${c}">${SYS[p.s].n} · ${p.kind}</div><h2>${p.t}</h2><div class="meta">${p.role}<br>${p.dt}${p.mentor?' · '+p.mentor:''}</div>
+${p.img?`<img src="img/${p.img}.jpg" alt="">`:''}<p style="font-size:18px;margin-top:20px">${p.sum}</p><div class="mono" style="margin-top:26px;color:${c}">What I did</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="mono" style="margin-top:22px;color:${c}">Skills</div><div class="sk">${p.sk.map(k=>`<span>${k}</span>`).join('')}</div>
+<div class="mono" style="margin-top:22px;color:${c}">Links</div><div>${(p.links&&p.links.length?p.links:[['Full project page']]).map(([l])=>`<span class="ph">${l}: add link</span>`).join('')}</div>
+${(p.gal||[]).filter(g=>g[0]!==p.img).map(([i,t])=>`<img src="img/${i}.jpg" alt=""><div class="meta" style="font-size:13px;margin-top:6px">${t}</div>`).join('')}`;
+pn.scrollTop=0;$('#dr').classList.add('on')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openP(a.dataset.open)}});
+/* cursor + hover image */
+function cursorFX(){const c=document.createElement('div');c.id='cur';document.body.appendChild(c);const h=document.createElement('img');h.id='hov';h.alt='';document.body.appendChild(h);
+let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,hx=x,hy=y,show=false;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('a,button,[data-open]');c.classList.toggle('big',!!t);const im=e.target.closest('[data-img]');if(im&&im.dataset.img){if(h.getAttribute('src')!=='img/'+im.dataset.img+'.jpg')h.src='img/'+im.dataset.img+'.jpg';show=true}else show=false;h.style.opacity=show?1:0},{passive:true});
+addEventListener('scroll',()=>{show=false;h.style.opacity=0},{passive:true});
+(function f(){cx+=(x-cx)*.25;cy+=(y-cy)*.25;hx+=(x-hx)*.12;hy+=(y-hy)*.12;c.style.transform=`translate(${cx}px,${cy}px)`;h.style.transform=`translate(${hx+24}px,${hy-105}px) rotate(${(x-hx)*.04}deg)`;requestAnimationFrame(f)})()}
+/* reveal + count up */
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const n=e.target.querySelector('[data-count]');if(n)count(n);io.unobserve(e.target)}}),{threshold:.15});$$('[data-r]').forEach(el=>io.observe(el))}
+function count(n){const s=STATS[+n.dataset.count];const t0=performance.now(),D=RM?0:1600;(function f(){const k=D?Math.min(1,(performance.now()-t0)/D):1,e=1-Math.pow(1-k,4);n.textContent=s.pre+(s.v*e).toFixed(s.d)+s.u;if(k<1)requestAnimationFrame(f)})()}
+function statsHTML(cls){return STATS.map((s,i)=>`<a class="${cls}" data-r data-open="${s.id}"><div class="num" data-count="${i}">${s.pre}0${s.u}</div><p>${s.t}</p><div class="mono">${s.s}</div></a>`).join('')}
+
+/* ---------- interactive demos ---------- */
+const reduceM=RM;
+function mk(root,h,draw,o={}){const c=document.createElement('canvas');c.style.cssText=`width:100%;height:${h}px;display:block;border-radius:12px;background:#1e3a2b;touch-action:${o.touch||'pan-y'}`;root.appendChild(c);
+const x=c.getContext('2d'),u={x:0,y:0,down:false,t:0,W:0,H:0,s:{}};
+const fit=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);u.W=r.width;u.H=r.height;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0)};fit();new ResizeObserver(fit).observe(c);
+const pos=e=>{const r=c.getBoundingClientRect();u.x=e.clientX-r.left;u.y=e.clientY-r.top};
+c.addEventListener('pointerdown',e=>{pos(e);u.down=true;c.setPointerCapture(e.pointerId);o.down&&o.down(u)});c.addEventListener('pointermove',e=>{pos(e);o.move&&o.move(u)});
+const up=()=>{if(u.down){u.down=false;o.up&&o.up(u)}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+const t0=performance.now();const f=()=>{if(!c.isConnected)return;u.t=reduceM?2.5:(performance.now()-t0)/1000;x.clearRect(0,0,u.W,u.H);draw(x,u);requestAnimationFrame(f)};requestAnimationFrame(f);return u}
+const bar=(items,cur,cb,root)=>{const d=document.createElement('div');d.className='dh';d.innerHTML=`<b>Interactive</b>`;items.forEach(([k,l])=>{const b=document.createElement('button');b.className='btn'+(k===cur?' on':'');b.textContent=l;b.onclick=()=>{$$('button',d).forEach(z=>z.classList.remove('on'));b.classList.add('on');cb(k)};d.appendChild(b)});root.appendChild(d);return d};
+const note=(root,t)=>{const n=document.createElement('div');n.className='dn';n.textContent=t;root.appendChild(n);return n};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const DEMOS={
+smooth(root){const dh=bar([['expert','Experienced hands'],['novice','Novice hands']],'expert',m=>{st.m=m;st.pts=[];st.t0=null;if(m!=='me')gen()},root);
+const out=document.createElement('div');out.className='dout';const st={m:'expert',pts:[],t0:null,score:null};
+const tgt=(s,W,H)=>[28+s*(W-56),H/2+Math.sin(s*6.2832)*H*.24];
+const score=p=>{if(p.length<8)return null;let L=0,Ls=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);const q=[];for(let i=2;i<p.length-2;i++){let a=0,b=0;for(let k=-2;k<=2;k++){a+=p[i+k][0];b+=p[i+k][1]}q.push([a/5,b/5])}for(let i=1;i<q.length;i++)Ls+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);return Math.max(0,Math.min(100,Math.round(100*Ls/L)))};
+let U;function gen(){const W=U.W,H=U.H,r=rng(st.m==='expert'?3:11),a=st.m==='expert'?.9:6,w=st.m==='expert'?2:14;st.pts=[];for(let i=0;i<150;i++){const s=i/149,[x,y]=tgt(s,W,H);st.pts.push([x+(r()-.5)*a+Math.sin(s*23)*w*.4,y+(r()-.5)*a+Math.sin(s*9+1)*w+Math.sin(s*31)*w*.3])}st.t0=null}
+U=mk(root,260,(x,u)=>{const W=u.W,H=u.H;x.setLineDash([5,6]);x.strokeStyle='rgba(190,255,225,.35)';x.lineWidth=2;x.beginPath();for(let i=0;i<=100;i++){const [a,b]=tgt(i/100,W,H);i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();x.setLineDash([]);
+if(st.m!=='me'&&!st.pts.length)gen();if(st.m!=='me'&&st.t0===null)st.t0=u.t;let n=st.pts.length;if(st.m!=='me')n=Math.min(n,Math.floor((u.t-st.t0)/2.2*n)+1);if(reduceM&&st.m!=='me')n=st.pts.length;
+const p=st.pts.slice(0,n);x.strokeStyle='#ffb42a';x.lineWidth=2.5;x.lineJoin='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+if(p.length){const q=p[p.length-1];x.fillStyle='#fff';x.beginPath();x.arc(q[0],q[1],5,0,7);x.fill()}
+const done=st.m!=='me'?n>=st.pts.length:!u.down&&p.length>8;const sc=done?score(p):null;out.textContent=sc!==null?`Smoothness ${sc} / 100`:(st.m==='me'&&!p.length?'Drag along the dashed line.':'Tracing…');
+if(!p.length&&st.m==='me'){x.fillStyle='rgba(190,255,225,.6)';x.font='15px sans-serif';x.fillText('Drag here',W/2-30,H/2+4)}},{touch:'none',down:u=>{if(st.m==='me'){st.pts=[[u.x,u.y]]}},move:u=>{if(u.down&&st.m==='me')st.pts.push([u.x,u.y])}});
+root.appendChild(out);note(root,'Illustrative score: how much straighter a smoothed version of the path is than the raw path. The real trainer scores several metrics from IMU and light-sensor data.')},
+noel(root){const st={sp:.6,vis:true};const dh=bar([['v','Sound + screen'],['s','Sound only']],'v',k=>st.vis=k==='v',root);
+const lab=document.createElement('label');lab.innerHTML=`Carriage speed <input type="range" min="2" max="12" value="6"> <span id="spv">0.6 m/s</span>`;dh.appendChild(lab);const rg=$('input',lab);rg.oninput=()=>{st.sp=rg.value/10;$('#spv').textContent=st.sp.toFixed(1)+' m/s'};
+let ph=0,last=0;mk(root,380,(x,u)=>{const W=u.W,H=u.H,dt=Math.min(.05,u.t-last);last=u.t;ph+=dt*st.sp/2*Math.PI;const lx=W*.14,rx=W*.86,y0=96,y1=H-26,len=y1-y0;
+x.fillStyle='rgba(190,255,225,.08)';x.strokeStyle='rgba(190,255,225,.4)';const sx=W*.22,sw=W*.56;x.beginPath();x.roundRect(sx,26,sw,48,6);x.fill();x.stroke();x.fillStyle='rgba(190,255,225,.6)';x.font='12px sans-serif';x.fillText('SCREEN',sx,18);
+if(st.vis){x.fillStyle='#a974ff';for(let i=0;i<6;i++){const f=((u.t*st.sp*.6+i/6)%1);const px=sx+sw*(.15+.7*((i*.37)%1)),py=30+f*40;x.globalAlpha=.9;x.beginPath();x.arc(px,py,2+f*3,0,7);x.fill()}x.globalAlpha=1}
+[lx,rx].forEach(X=>{x.strokeStyle='rgba(190,255,225,.45)';x.lineWidth=3;x.beginPath();x.moveTo(X,y0);x.lineTo(X,y1);x.stroke();x.lineWidth=1;for(let k=0;k<=8;k++){x.beginPath();x.moveTo(X-6,y0+len*k/8);x.lineTo(X+6,y0+len*k/8);x.stroke()}});
+const sy=y0+len/2+Math.sin(ph)*len/2*.94;const my=y0+len*.55;
+[lx,rx].forEach((X,i)=>{for(let k=0;k<3;k++){const f=((u.t*.9+k/3+i*.2)%1);x.strokeStyle=`rgba(255,180,42,${.5*(1-f)})`;x.lineWidth=2;x.beginPath();x.arc(X,sy,8+f*70,i?Math.PI*.5:-Math.PI*.5,i?Math.PI*1.5:Math.PI*.5);x.stroke()}x.fillStyle='#ffb42a';x.beginPath();x.arc(X,sy,9,0,7);x.fill()});
+x.fillStyle='#e9e2d6';x.beginPath();x.ellipse(W/2,my,16,26,0,0,7);x.fill();x.beginPath();x.arc(W/2-12,my-22,6,0,7);x.arc(W/2+12,my-22,6,0,7);x.fill();x.fillStyle='rgba(190,255,225,.6)';x.fillText('mouse',W/2-16,my+44);x.fillText('2 m rail',lx+10,y1-4);x.fillText('2 m rail',rx-56,y1-4)},{});
+note(root,'Schematic of the rig layout: two speaker rails, one on each side of the mouse, and a screen with visual stimuli in front. A speaker moves along a rail while the screen shows a matching visual. Speed here is illustrative; the rig is designed for speeds above 1 m/s.')},
+mri(root){const st={e:0.25,play:false};const dh=bar([['play','Play training'],['reset','Reset']],'',k=>{if(k==='play')st.play=true;else{st.play=false;st.e=0}},root);const lab=document.createElement('label');lab.innerHTML=`Epoch <input type="range" min="0" max="100" value="25"> <span id="ep">25</span>`;dh.appendChild(lab);const rg=$('input',lab);rg.oninput=()=>{st.play=false;st.e=rg.value/100};
+const N=84,SH=[['LV myocardium','#ff4f7e'],['LV cavity','#ffb42a'],['RV cavity','#27dccb'],['LA','#a974ff'],['RA','#19e3a1']];
+const shapes=(pr)=>[[.43,.55,.2,.25,-.4],[.43,.55,.12,.17,-.4],[.66,.46,.1,.2,.5],[.4,.26,.1,.075,0],[.62,.24,.09,.075,0]].map((s,i)=>s.map((v,j)=>v+(pr?pr[i][j]:0)));
+const inE=(px,py,[cx,cy,a,b,r])=>{const dx=px-cx,dy=py-cy,c=Math.cos(r),s=Math.sin(r),u=dx*c+dy*s,v=-dx*s+dy*c;return (u/a)**2+(v/b)**2<=1};
+const lbl=(sh)=>{const m=new Uint8Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const px=i/N,py=j/N;let l=0;if(inE(px,py,sh[1]))l=2;else if(inE(px,py,sh[0]))l=1;else if(inE(px,py,sh[2]))l=3;else if(inE(px,py,sh[3]))l=4;else if(inE(px,py,sh[4]))l=5;m[j*N+i]=l}return m};
+const r0=rng(5),R=Array.from({length:5},()=>Array.from({length:5},()=>r0()-.5));const gt=shapes(),G=lbl(gt);
+const pred=e=>{const a=Math.pow(1-e,1.5);return shapes(R.map(row=>[row[0]*.34*a,row[1]*.34*a,row[2]*.2*a,row[3]*.2*a,row[4]*1.2*a]))};
+const dice=e=>{const P=lbl(pred(e));let t=0;for(let c=1;c<=5;c++){let i=0,a=0,b=0;for(let k=0;k<P.length;k++){const p=P[k]===c,g=G[k]===c;if(p&&g)i++;if(p)a++;if(g)b++}t+=2*i/(a+b||1)}return t/5};
+const curve=[];for(let k=0;k<=50;k++)curve.push(dice(k/50));
+mk(root,320,(x,u)=>{if(st.play){st.e=Math.min(1,st.e+.004);if(st.e>=1)st.play=false}rg.value=Math.round(st.e*100);$('#ep').textContent=rg.value;const W=u.W,H=u.H,pw=Math.min(W*.3,300),S=Math.min(H-50,pw);
+const paint=(sh,ox,fill)=>{sh.forEach((s,i)=>{const k=[1,2,3,4,5][i];});const order=[0,2,3,4,1];order.forEach(i=>{const [cx,cy,a,b,r]=sh[i],col=SH[i][1];x.save();x.translate(ox+cx*S,20+cy*S);x.rotate(r);x.beginPath();x.ellipse(0,0,a*S,b*S,0,0,7);if(fill){x.fillStyle=col;x.globalAlpha=.55;x.fill();x.globalAlpha=1}x.strokeStyle=col;x.lineWidth=2;x.stroke();x.restore()})};
+x.fillStyle='rgba(255,255,255,.04)';x.fillRect(10,20,S,S);x.fillRect(S+30,20,S,S);paint(gt,10,false);paint(pred(st.e),S+30,true);x.fillStyle='rgba(190,255,225,.7)';x.font='12px sans-serif';x.fillText('Ground truth outlines',12,H-12);x.fillText('Model prediction, epoch '+Math.round(st.e*100),S+32,H-12);
+const gx=S*2+60,gw=W-gx-12,gh=S-30;if(gw>80){x.strokeStyle='rgba(190,255,225,.3)';x.strokeRect(gx,40,gw,gh);x.strokeStyle='#ffb42a';x.lineWidth=2;x.beginPath();curve.forEach((d,k)=>{const X=gx+gw*k/50,Y=40+gh*(1-(d-.2)/.8);k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();const d=dice(st.e),X=gx+gw*st.e,Y=40+gh*(1-(d-.2)/.8);x.fillStyle='#fff';x.beginPath();x.arc(X,Y,5,0,7);x.fill();x.fillStyle='rgba(190,255,225,.8)';x.fillText('Dice (this toy) '+d.toFixed(2),gx,32);x.fillText('epochs →',gx+gw-48,40+gh+16)}},{});
+note(root,'A toy heart made of five shapes, scored with real pixel Dice on this page. It illustrates how boundaries snap into place during training. It is not my model or my data; the real U-Net reached a test Dice of 0.900.')},
+netoff(root){const st={on:0,v:0};bar([['off','Stimulation OFF'],['on','Stimulation ON']],'off',k=>st.on=k==='on'?1:0,root);
+mk(root,300,(x,u)=>{st.v+=(st.on-st.v)*.08;const W=u.W,H=u.H,pl=50,pr=W*.45,pt=20,pb=H-46,gw=pr-pl;const x0=.42+.2*st.v,k=9,f=(r,x0)=>1/(1+Math.exp(-k*(r-x0)));
+x.strokeStyle='rgba(190,255,225,.3)';x.strokeRect(pl,pt,gw,pb-pt);x.fillStyle='rgba(190,255,225,.7)';x.font='12px sans-serif';x.fillText('Reward offered →',pl+gw/2-45,H-26);x.save();x.translate(16,pb-30);x.rotate(-Math.PI/2);x.fillText('Chance of choosing the hard task',0,0);x.restore();
+const crv=(x0,c,w,dash)=>{x.setLineDash(dash?[5,5]:[]);x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let i=0;i<=60;i++){const r=i/60,X=pl+gw*r,Y=pb-(pb-pt)*f(r,x0);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.setLineDash([])};
+crv(.42,'rgba(169,116,255,.45)',2,true);crv(x0,'#a974ff',3,false);const hx=pl+gw*x0;x.strokeStyle='#ffb42a';x.beginPath();x.moveTo(hx,pt);x.lineTo(hx,pb);x.stroke();x.fillStyle='#ffb42a';x.fillText('50% point',hx+4,pt+12);
+const bx=pr+60,bw=W-bx-20;x.fillStyle='rgba(190,255,225,.7)';x.fillText('Willingness (reward needed)',bx,pt+14);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(bx,pt+22,bw,16);x.fillStyle='#a974ff';x.fillRect(bx,pt+22,bw*x0,16);
+x.fillStyle='rgba(190,255,225,.7)';x.fillText('Ability (task accuracy)',bx,pt+84);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(bx,pt+92,bw,16);x.fillStyle='#19e3a1';x.fillRect(bx,pt+92,bw*.8,16);
+x.fillStyle='#fff';x.font='italic 20px Instrument Serif,serif';x.fillText(st.on?'Willing less, able the same':'Baseline',bx,pt+150)},{});
+note(root,'Illustrative schematic of the direction of the finding: stimulation-ON sessions showed reduced willingness without a change in ability. Not patient data; the real analysis uses mixed-effects models and has study-design confounds.')},
+vascudyne(root){const d=document.createElement('div');d.className='vdg';d.innerHTML=`<svg viewBox="0 0 1000 480" style="width:100%;display:block">
+<rect x="200" y="40" width="600" height="420" rx="26" fill="#dcefe8" stroke="#1f3a2c" stroke-width="3"/>
+<text x="222" y="72" class="vl">STERILE FLUID BATH · 37 °C</text>
+<path d="M390 95 H330 A60 60 0 0 0 330 215 H390" fill="none" stroke="#f6f1e4" stroke-width="26" stroke-linecap="round"/>
+<path d="M390 295 H330 A60 60 0 0 0 330 415 H390" fill="none" stroke="#f6f1e4" stroke-width="26" stroke-linecap="round"/>
+<text x="222" y="262" class="vs">U-shaped guides</text><text x="222" y="280" class="vs">set the bend</text>
+<rect x="690" y="88" width="44" height="44" rx="8" fill="#f6f1e4" stroke="#1f3a2c" stroke-width="3"/><rect x="690" y="378" width="44" height="44" rx="8" fill="#f6f1e4" stroke="#1f3a2c" stroke-width="3"/>
+<text x="712" y="152" class="vs" text-anchor="middle">fixed end</text><text x="712" y="368" class="vs" text-anchor="middle">fixed end</text>
+<path id="vloop" fill="none" stroke="#1f3a2c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="vg1" fill="none" stroke="#c0392b" stroke-linecap="round"/><path id="vg2" fill="none" stroke="#c0392b" stroke-linecap="round"/>
+<path id="vflow" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 22" stroke-linecap="round"/>
+<rect id="vsh" x="560" width="34" height="150" rx="10" fill="#f2c94c" stroke="#1f3a2c" stroke-width="3"/>
+<path id="vtube" fill="none" stroke="#1f3a2c" stroke-width="9" stroke-linecap="round"/><path id="vtf" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 22" stroke-linecap="round"/><text id="vshl" x="650" class="vs" dy="96">moving shuttle</text>
+<text x="440" y="168" class="vs" text-anchor="middle">graft A</text><text x="440" y="352" class="vs" text-anchor="middle">graft B</text>
+<rect x="830" y="195" width="160" height="116" rx="12" fill="#1f2421"/><text x="910" y="228" text-anchor="middle" class="vb">Custom pulsatile</text><text x="910" y="250" text-anchor="middle" class="vb">flow system</text><text x="910" y="276" text-anchor="middle" class="vb" style="font-weight:400;font-size:12px;opacity:.8">physiologically</text><text x="910" y="293" text-anchor="middle" class="vb" style="font-weight:400;font-size:12px;opacity:.8">relevant pressures</text>
+<text x="20" y="60" class="vc" id="vcnt"></text><text x="20" y="84" class="vs">bend cycles</text><text x="20" y="104" class="vs">pulsatile flow running</text>
+</svg>`;root.appendChild(d);const q=id=>d.querySelector('#'+id);const t0=performance.now();
+function fr(){if(!d.isConnected)return;const t=(performance.now()-t0)/1000,cyc=0.4,sv=-22*Math.cos(2*Math.PI*t/cyc),pu=Math.pow(Math.max(0,Math.sin(2*Math.PI*t*1.2)),3);
+const yA=215+sv,yB=295+sv;
+const gA=`M690 110 H340 C255 110 255 ${yA} 340 ${yA} H560`,gB=`M560 ${yB} H340 C255 ${yB} 255 400 340 400 H690`;
+q('vg1').setAttribute('d',gA);q('vg2').setAttribute('d',gB);['vg1','vg2'].forEach(k=>q(k).setAttribute('stroke-width',14+7*pu));
+q('vsh').setAttribute('y',180+sv);const tb=`M560 ${yA} H605 C640 ${yA} 640 ${yB} 605 ${yB} H560`;q('vtube').setAttribute('d',tb);q('vtf').setAttribute('d',tb);q('vtf').setAttribute('stroke-dashoffset',-t*70);q('vshl').setAttribute('y',172+sv);
+const lp=`M830 235 H770 V110 H734 M734 400 H770 V275 H830`;q('vloop').setAttribute('d',lp);
+q('vflow').setAttribute('d',`M830 235 H770 V110 H690 H340 C255 110 255 ${yA} 340 ${yA} H560 M560 ${yB} H340 C255 ${yB} 255 400 340 400 H770 V275 H830`);q('vflow').setAttribute('stroke-dashoffset',-t*70);
+q('vcnt').textContent='Cycle '+(Math.floor((t+cyc/2)/cyc)+1).toLocaleString();requestAnimationFrame(fr)}fr();
+note(root,'Schematic of the CABG graft test system, top view, not to scale. Each graft runs around a U-shaped guide. One end is fixed and the other rides a shared shuttle that moves cycle after cycle, while physiologically relevant pulsatile flow runs through both grafts in series, all in a sterile 37 °C bath.')},
+urology(root){const st={p:55};const dh=document.createElement('div');dh.className='dh';dh.innerHTML=`<b>Interactive</b><label>Pressure at the patient <input type="range" min="0" max="100" value="55"> <span id="pv">55</span></label>`;root.appendChild(dh);const rg=$('input',dh);rg.oninput=()=>{st.p=+rg.value;$('#pv').textContent=st.p};
+const bagP=50;mk(root,300,(x,u)=>{const W=u.W,H=u.H,cx=W/2,rev=st.p>bagP;x.strokeStyle='rgba(190,255,225,.5)';x.lineWidth=2;x.fillStyle='rgba(190,255,225,.08)';x.beginPath();x.roundRect(cx-60,14,120,64,16);x.fill();x.stroke();x.fillStyle='rgba(190,255,225,.7)';x.font='13px sans-serif';x.fillText('Irrigation bag',cx-40,50);
+x.strokeStyle='rgba(190,255,225,.4)';x.lineWidth=14;x.beginPath();x.moveTo(cx,78);x.lineTo(cx,H-96);x.stroke();x.strokeStyle='#04201a';x.lineWidth=10;x.beginPath();x.moveTo(cx,78);x.lineTo(cx,H-96);x.stroke();
+x.fillStyle='rgba(39,220,203,.18)';x.strokeStyle='#27dccb';x.beginPath();x.ellipse(cx,H-52,70,40,0,0,7);x.fill();x.stroke();x.fillStyle='rgba(190,255,225,.7)';x.fillText('Patient',cx-22,H-48);
+const sp=(rev?-1:1)*(Math.abs(st.p-bagP)/50+.15);for(let i=0;i<9;i++){const f=((u.t*.35*sp+i/9)%1+1)%1,y=78+(H-96-78)*f;x.fillStyle=rev?'#ff4f7e':'#27dccb';x.beginPath();x.arc(cx,y,4,0,7);x.fill()}
+x.fillStyle=rev?'#ff4f7e':'#19e3a1';x.font='italic 21px Instrument Serif,serif';const tx=W<460?12:cx+90;(rev?['Backflow:','fluid travels','toward the bag']:['Normal flow:','bag to patient']).forEach((l,i)=>x.fillText(l,tx,H/2-8+i*24))},{});note(root,'Concept: with no backflow protection, fluid can move toward the bag whenever pressure at the patient exceeds line pressure. Pressure numbers here are illustrative.')}
+};
+function mountDemo(id){const r=$('#demo');if(!r)return;const d=DEMOS[id];if(d)d(r)}
+
+
+const COL={heart:'#c43a52',brain:'#7d5bb8',move:'#d99a1e',uro:'#21857f'};Object.assign(HEX,COL);
+/* ---------- home: cartoon + x-ray lenses + technical overlays ---------- */
+const NS='http://www.w3.org/2000/svg';
+const HOOK={noel:['A 2 m speaker rail so mice can hear sound move','Noel Lab'],netoff:['Does brain stimulation change motivation in Parkinson\'s?','Symposium poster'],icp:['Low-cost brain-pressure monitoring for EVDs','Senior design · just started'],
+vascudyne:['A bench test system for a tissue-engineered bypass graft','Owned the test strategy'],abbott:['Marker-band tolerance from 0.20 to 0.06 mm','Abbott co-op'],ecg:['Ejection fraction from a wearable ECG + SCG patch','First-author paper'],mri:['Does image decomposition help a U-Net segment the heart?','Summer research'],pacing:['Wireless ultrasound power for a pacing electrode','Team of 11 · Medtronic-sponsored'],
+smooth:['A low-cost trainer that scores laparoscopic tool control','MYOSA Master Award'],urology:['Can irrigation bags be reused during a saline shortage?','Freshman-year research']};
+const ST=[['intro'],['brain','Neuro','STOP 01 · NEURO',COL.brain,'Lab rigs, patient data, and an early-stage pressure monitor.',['noel','netoff','icp']],
+['heart','Cardiovascular','STOP 02 · CARDIOVASCULAR',COL.heart,'Where most of my work is: two industry R&D roles and three research projects.',['vascudyne','abbott','ecg','mri','pacing']],
+['move','Hands & motion','STOP 03 · MOTION',COL.move,'Measuring how steadily someone handles a laparoscopic tool.',['smooth']],
+['uro','Urology','STOP 04 · UROLOGY',COL.uro,'A benchtop model of a real clinical question.',['urology']],['end']];
+const CH=ST.map((s,i)=>[s[0],i&&i<5?s[3]:'#2a7a55',['Hello','Neuro','Heart','Hands','Urology','Next'][i]]);
+$('#pans').innerHTML=`<div class="pan" style="--c:#2a7a55"><div class="mono">Biomedical engineer · University of Minnesota · May 2027</div><h1 class="nm">Sancia Mary<br>Jerold Wilson</h1><p>Biomedical engineering senior at the University of Minnesota. I like medical device work where hardware, software and physiology meet: test systems, fixtures, sensors, and the analysis behind them.</p><div class="btns"><a class="bt p" href="#/projects">See my work</a><a class="bt" href="#/about">About me</a></div><div class="mono hint">Scroll to tour the body ↓</div></div>`+
+ST.slice(1,5).map(([k,n,lab,c,d,ids],i)=>`<div class="pan stop" style="--c:${c}"><div class="mono" style="color:${c}">${lab}</div><h2>${n}</h2><p>${d}</p><div class="tags">${ids.map(id=>`<a class="tag" href="#/projects/${id}" data-id="${id}"><span class="h">${HOOK[id][0]}</span><span class="o">${HOOK[id][1]}</span><span class="ar">→</span></a>`).join('')}</div></div>`).join('')+
+`<div class="pan" style="--c:#2a7a55"><div class="mono" style="color:#2a7a55">End of the tour</div><h2>That's the tour.</h2><p>The project pages have the full write-ups, skills link to the work behind them, and Experience lists everything by year.</p><div class="btns"><a class="bt p" href="#/projects">Projects</a><a class="bt" href="#/skills">Skills</a><a class="bt" href="#/experience">Experience</a><a class="bt" href="#/about">About</a></div></div>`;
+const LENS=(id,x,y,r,inner)=>`<g id="${id}" transform="translate(${x} ${y})"><g class="ls"><circle r="${r+6}" fill="none" stroke="#1e3a2b" stroke-width="1.2" stroke-dasharray="2 6"/><circle r="${r}" class="lensbg"/>${Array.from({length:24},(_,i)=>{const a=i/24*6.283,l=i%6?6:12;return `<path d="M${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}L${(Math.cos(a)*(r-l)).toFixed(1)} ${(Math.sin(a)*(r-l)).toFixed(1)}" class="tick"/>`}).join('')}<clipPath id="c${id}"><circle r="${r-2}"/></clipPath><g clip-path="url(#c${id})">${inner}</g><path d="M${-r-14} 0H${-r+8}M${r-8} 0H${r+14}M0 ${-r-14}V${-r+8}M0 ${r-8}V${r+14}" class="tick"/></g></g>`;
+const INSET=(id,x,y,w,h,label,inner,lx,ly,ex,ey)=>`<g id="${id}" class="inset"><path d="M${lx} ${ly}L${ex} ${ey}" class="lead"/><circle cx="${lx}" cy="${ly}" r="3" class="leaddot"/><g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="6" class="ibox"/><text x="8" y="13" class="ilab">${label}</text>${inner}</g></g>`;
+const BRAIN=`<g transform="scale(1.35)"><path d="M0 -36C14 -42 30 -36 34 -24C46 -22 52 -8 46 4C52 16 42 30 28 30C20 40 4 40 0 32C-4 40 -20 40 -28 30C-42 30 -52 16 -46 4C-52 -8 -46 -22 -34 -24C-30 -36 -14 -42 0 -36Z" fill="#f2b3c6" stroke="#1e3a2b" stroke-width="2.6"/><path d="M0 -34L0 30M-34 -10C-24 -16 -16 -6 -22 2M-30 14C-20 8 -12 18 -18 24M34 -10C24 -16 16 -6 22 2M30 14C20 8 12 18 18 24M-14 -26C-8 -30 -4 -24 -8 -18M14 -26C8 -30 4 -24 8 -18" stroke="#b0577a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="spark" d="M-34 -10C-24 -16 -16 -6 -22 2"/><path class="spark" style="animation-delay:-1s" d="M30 14C20 8 12 18 18 24"/><path class="spark" style="animation-delay:-1.8s" d="M0 -34L0 30"/><path class="spark" style="animation-delay:-.5s" d="M14 -26C8 -30 4 -24 8 -18"/></g>`;
+const HEART=`<g class="beat"><g transform="scale(.95) rotate(-14) translate(0 6)"><path d="M-4 -18C-6 -46 24 -54 31 -34L31 -18" stroke="#c43a52" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M5 -44L2 -60M13 -49L13 -63M21 -47L25 -60" stroke="#c43a52" stroke-width="4.5" stroke-linecap="round"/><path d="M-21 -12L-23 -42" stroke="#9c2b40" stroke-width="7" stroke-linecap="round"/><path d="M-30 -10C-46 12 -30 46 6 56C36 46 50 16 40 -10C32 -28 11 -27 4 -17C-6 -28 -24 -27 -30 -10Z" fill="#c43a52" stroke="#1e3a2b" stroke-width="2.6"/><path d="M3 -12C0 10 9 30 6 50M-15 -2C-24 18 -15 34 -8 42" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none"/><ellipse cx="-16" cy="4" rx="5" ry="9" fill="#fff" opacity=".5" transform="rotate(20 -16 4)"/></g></g>`;
+const URO=`<g transform="translate(0 -6)"><path d="M-34 -50C-46 -50 -48 -28 -42 -16C-36 -4 -22 -6 -21 -18C-26 -24 -25 -32 -20 -38C-20 -46 -26 -50 -34 -50Z" fill="#21857f" stroke="#1e3a2b" stroke-width="2.4"/><path d="M34 -50C46 -50 48 -28 42 -16C36 -4 22 -6 21 -18C26 -24 25 -32 20 -38C20 -46 26 -50 34 -50Z" fill="#21857f" stroke="#1e3a2b" stroke-width="2.4"/><path d="M-23 -24Q-10 0 -8 22M23 -24Q10 0 8 22" stroke="#1e3a2b" stroke-width="2" fill="none"/><path class="spark" d="M-23 -24Q-10 0 -8 22"/><path class="spark" style="animation-delay:-1.2s" d="M23 -24Q10 0 8 22"/><clipPath id="cbl"><path d="M-18 24C-26 28 -26 50 -16 56C-6 61 6 61 16 56C26 50 26 28 18 24C8 20 -8 20 -18 24Z"/></clipPath><path d="M-18 24C-26 28 -26 50 -16 56C-6 61 6 61 16 56C26 50 26 28 18 24C8 20 -8 20 -18 24Z" fill="#cfeee9" stroke="#1e3a2b" stroke-width="2.4"/><g clip-path="url(#cbl)"><path class="fluid" d="M-60 40Q-50 36 -40 40T-20 40T0 40T20 40T40 40T60 40V70H-60Z"/></g></g>`;
+const fig=$('#fig');
+fig.innerHTML=`<g id="cam"><g id="grid"></g><g id="bob"><g id="me"><ellipse cx="432" cy="1110" rx="190" ry="16" fill="#1e3a2b" opacity=".1"/><g id="poseA"><g id="armL"><image href="img/me-armL.png" width="864" height="1152"/></g><g id="armR"><image href="img/me-armR.png" width="864" height="1152"/></g><image href="img/me-body.png" width="864" height="1152"/></g><image id="poseW" href="img/me-wave.png" width="864" height="1152" opacity="0"/>
+<g class="lid"><ellipse cx="365" cy="279" rx="40" ry="36" fill="#dc9a68"/><ellipse cx="500" cy="279" rx="40" ry="36" fill="#dc9a68"/><path d="M330 282Q365 300 400 282M465 282Q500 300 535 282" stroke="#12241a" stroke-width="7" fill="none" stroke-linecap="round"/></g></g></g>
+${LENS('L1',432,118,88,BRAIN)}${LENS('L2',470,590,74,HEART)}${LENS('L4',432,728,72,URO)}
+<g id="L3"><g class="ls"><path class="trace" d="M165 885C195 805 145 775 195 735S275 705 285 765S335 865 365 875"/>${[[233,803],[249,813],[267,811],[281,795]].map(([x,y],i)=>`<circle class="tip" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="7"/>`).join('')}<circle cx="255" cy="770" r="62" fill="none" stroke="#1e3a2b" stroke-width="1.2" stroke-dasharray="2 6"/></g></g>
+${INSET('I1',560,30,200,96,'ICP · mmHg','<path id="icpp" class="sig" style="stroke:#7d5bb8"/><text x="192" y="13" text-anchor="end" class="ilab" id="icpv">12 mmHg</text><text x="8" y="90" class="ilab">P1 · P2 · P3 pulse waveform</text>',512,96,560,76)}
+${INSET('I2',590,520,200,96,'ECG · LEAD II','<path id="ecgp" class="sig"/><text x="192" y="13" text-anchor="end" class="ilab" id="hr">72 BPM</text>',540,575,590,568)}
+${INSET('I3',330,840,200,96,'IMU · |ω| (rad/s)','<path id="imup" class="sig" style="stroke:#d99a1e"/>',300,800,330,888)}
+${INSET('I4',540,690,190,92,'FLOW DIRECTION','<g class="ilab2"><text x="8" y="40">IV bag ↓  bladder ↑</text><text x="8" y="62">Δh &lt; 0 → backflow</text><text x="8" y="80">rule of thumb: bag ≥ 150 cm</text></g>',500,728,540,736)}
+<g id="figlab" class="figlab"></g></g>`;
+/* drafting grid in figure space */
+$('#grid').innerHTML=Array.from({length:23},(_,i)=>`<path d="M${-200+i*60} -200V1400"/>`).join('')+Array.from({length:27},(_,i)=>`<path d="M-200 ${-200+i*60}H1100"/>`).join('');
+const KFM=[[432,600,1260],[432,130,420],[470,600,420],[260,800,380],[432,728,420],[432,600,1260]];const KF=[[432,600,1260],[520,110,440],[560,592,440],[360,810,420],[520,728,440],[432,600,1260]];
+const tr=$('#track');tr.style.height=(ST.length*120)+'vh';const pans=$$('#pans .pan');
+$('#prog').innerHTML=CH.map((c,i)=>`<a href="#" data-i="${i}" style="--c:${c[1]}"><span>${c[2]}</span></a>`).join('');
+const goCh=i=>scrollTo({top:tr.offsetTop+i/(CH.length-1)*(tr.offsetHeight-innerHeight),behavior:'smooth'});
+$$('#prog a').forEach(a=>a.onclick=e=>{e.preventDefault();goCh(+a.dataset.i)});
+const sm=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};let pf=0,W=0,H=0;const t0=performance.now();
+const fitB=()=>{W=innerWidth;H=innerHeight;fig.setAttribute('viewBox',`0 0 ${W} ${H}`)};fitB();addEventListener('resize',fitB);
+const ecgT=u=>{u=((u%1)+1)%1;return -(.12*Math.exp(-((u-.18)**2)/.0012)-.25*Math.exp(-((u-.3)**2)/.00012)+1*Math.exp(-((u-.32)**2)/.00008)-.3*Math.exp(-((u-.345)**2)/.0001)+.28*Math.exp(-((u-.56)**2)/.003))};
+function sigPath(f,w,h,y0){let d='';for(let x=0;x<=w;x+=2){d+=(x?'L':'M')+(8+x)+' '+(y0+f(x)*h).toFixed(1)}return d}
+function frame(){requestAnimationFrame(frame);if(!document.body.classList.contains('r-home'))return;const t=(performance.now()-t0)/1000;
+const r=tr.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-H)));pf+=(p*(CH.length-1)-pf)*(RM?1:.09);
+const KK=W<860?KFM:KF,a=Math.min(CH.length-2,Math.floor(pf)),m=sm((pf-a-.15)/.7),A=KK[a],B=KK[a+1];const dd=Math.hypot(A[0]-B[0],A[1]-B[1]),bump=Math.min(2,Math.max(0,dd/Math.max(A[2],B[2])-.6))*Math.sin(Math.PI*m);
+const bx=A[0]+(B[0]-A[0])*m,by=A[1]+(B[1]-A[1])*m,vh=Math.exp(Math.log(A[2])+(Math.log(B[2])-Math.log(A[2]))*m)*(1+bump*.7);
+const mob=W<860,cx=mob?W*.5:W*.66,cy=mob?H*.33:H*.5,s=(mob?H*.58:H*.94)/vh;$('#cam').setAttribute('transform',`translate(${cx-bx*s} ${cy-by*s}) scale(${s})`);
+const amp=RM?0:2.4*sm(Math.abs(pf-3)*1.5);$('#armL').setAttribute('transform',`rotate(${(Math.sin(t*1.3)*amp).toFixed(2)} 293 470)`);$('#armR').setAttribute('transform',`rotate(${(-Math.sin(t*1.3+.8)*amp).toFixed(2)} 562 455)`);const wv=sm((pf-4.4)*2.5);$('#poseW').setAttribute('opacity',wv.toFixed(2));$('#poseA').setAttribute('opacity',(1-wv).toFixed(2));$('#poseW').setAttribute('transform',`rotate(${(Math.sin(t*5)*1.2*wv).toFixed(2)} 432 1100)`);
+if(!RM)$('#bob').setAttribute('transform',`translate(0 ${(Math.sin(t*1.6)*4).toFixed(2)})`);
+[1,2,3,4].forEach(i=>{const o=sm(1-Math.abs(pf-i)*2.2),g=$('#L'+i+' .ls');g.style.opacity=o;g.setAttribute('transform',`scale(${.3+.7*o})`);$('#I'+i).style.opacity=sm(1-Math.abs(pf-i)*3)});
+$('#grid').style.opacity=.25+.75*sm(Math.min(pf,5-pf));
+const ph=t/0.83;$('#ecgp').setAttribute('d',sigPath(x=>ecgT(x/90-ph),184,40,62));$('#hr').textContent=Math.round(72+Math.sin(t*.3)*2)+' BPM';
+const icpT=u=>{u=((u%1)+1)%1;return -(.9*Math.exp(-((u-.12)**2)/.002)+.65*Math.exp(-((u-.3)**2)/.004)+.45*Math.exp(-((u-.48)**2)/.004)-.0*u)};$('#icpp').setAttribute('d',sigPath(x=>icpT(x/70-ph),184,34,70));$('#icpv').textContent=(12+Math.sin(t*.4)*.6).toFixed(0)+' mmHg';
+$('#imup').setAttribute('d',sigPath(x=>{const u=x/30-t*1.2;return -(.45*Math.abs(Math.sin(u))+.18*Math.sin(u*3.7)+.1*Math.sin(u*9.1))},184,44,74));
+const cur=Math.round(pf);document.body.style.setProperty('--acc',CH[cur][1]);
+pans.forEach((el,i)=>{const d=Math.abs(pf-i),o=Math.max(0,1-d*2.6);el.style.opacity=o;el.classList.toggle('act',o>.6);if(!mob)el.style.transform=`translateY(calc(-50% + ${((pf-i)*-50).toFixed(1)}px))`});
+$$('#prog a').forEach((el,i)=>el.classList.toggle('on',i===cur));$('#cue').style.opacity=p<.03?1:0;
+$('#readout').textContent=`STOP ${String(cur).padStart(2,'0')}/05 · ${CH[cur][2].toUpperCase()} · ZOOM ${(1260/vh).toFixed(1)}×`}
+requestAnimationFrame(frame);
+
+/* ---------- skills: dealt cards ---------- */
+const GC=['#d99a1e','#21857f','#2a7a55','#c43a52','#7d5bb8','#1e3a2b'];const using=k=>P.filter(p=>p.sk.includes(k));
+$('#sklist').innerHTML=G.map(([n,c,s],i)=>`<h4 style="--gc:${GC[i]}">${n}</h4>`+s.map(k=>`<button style="--gc:${GC[i]}" data-k="${k}">${k}<span>${using(k).length}</span></button>`).join('')).join('');
+function deal(k){$$('#sklist button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const u=using(k),tb=$('#table');
+tb.innerHTML=`<div class="skh"><h3>${k}</h3><span>${u.length} project${u.length>1?'s':''}</span></div>`+u.map((p,i)=>`<a class="icard" href="#/projects/${p.id}${subOf(p.id,k)?'/'+subOf(p.id,k):''}" style="--c:${COL[p.s]};--i:${i}"><div class="top"><span class="mono" style="color:${COL[p.s]}">${p.kind} · ${(p.dt.match(/\d{4}/)||[''])[0]}</span><i>${String(i+1).padStart(2,'0')}</i></div><h3>${p.t}</h3>${subOf(p.id,k)?`<span class="mono" style="color:${COL[p.s]}">${p.subs.find(x=>x[0]===subOf(p.id,k))[1]}</span>`:''}<p>${(SKB[k]||{})[p.id]||p.b[0]}</p><div class="go">OPEN PROJECT →</div></a>`).join('');
+requestAnimationFrame(()=>$$('.icard',tb).forEach(c=>c.classList.add('in')))}
+$$('#sklist button').forEach(b=>b.onclick=()=>deal(b.dataset.k));deal('Fixture design');
+/* ---------- experience route ---------- */
+const STN=[
+['abbott','Industry',COL.heart,'Fixtures, test methods and column-strength work on a TAVR delivery system.','Abbott · R&D Engineering Co-op, Structural Heart','May–Dec 2025','In design verification','abbott-sign',2025],
+['vascudyne','Industry',COL.heart,'Owned the bench test strategy for a tissue-engineered CABG graft.','Vascudyne · R&D Engineering Intern','Jun–Aug 2026','Sole test-strategy owner','vascudyne-logo',2026],
+['ecg','Research',COL.heart,'Estimating ejection fraction from a wearable ECG + SCG patch.','ASME DMD 2026 · with Mayo Clinic collaborators','2025–2026','First-author paper','dmd-me',2026],
+['smooth','Project',COL.move,'A low-cost laparoscopic trainer with live coaching.','Smooth Operator · Led a team of 3','Summer 2026','MYOSA Master Award','smooth-team',2026],
+['noel','Research',COL.brain,'A 2 m moving-speaker rail and a closed-loop air-puff stage for mouse experiments.','Noel Lab · Research Engineer','2026–now','','noel-rig',2026],
+['mri','Research',COL.heart,'Tested whether image decomposition helps U-Net heart segmentation.','Cardiac MRI segmentation','Summer 2026','','mri-seg',2026],
+['icp','Project',COL.brain,'Low-cost ICP monitoring for EVDs, with neurosurgeons. Just getting started.','Senior design','2026–2027','',null,2026],
+['anderson','Job',COL.move,'Fixing the lab\'s 3D printers and helping students print.','Anderson Labs · Student Lab Technician','2026–now','',null,2026],
+['netoff','Research',COL.brain,'How DBS affects willingness to exert mental effort in Parkinson\'s.','Netoff Lab · Undergraduate Researcher','2025–now','Symposium poster','',2025],
+['urology','Research',COL.uro,'A benchtop model of cystoscopy irrigation backflow.','UMN Urology · Directed research','2023–2024','',null,2024],
+['pacing','Project',COL.heart,'Wireless ultrasound power for a pacing electrode, on a team of 11.','SWE × Medtronic','2024','',null,2024],
+['edu','Education','#2a7a55','BME + CS minor, graduating May 2027. Graduate-level courses in biomedical optics, bioelectricity and instrumentation, BioMEMS, neural interfacing and 3D bioprinting.','University of Minnesota · University Honors Program · GPA 3.77 · Dean\'s List ×4','2023–2027','',null,2023]];
+const TOP=STN.slice(0,3);
+$('#stns').innerHTML=`<div class="tops">${TOP.map(([id,k,c,big,who,dt,met,img])=>`<a class="top3" href="#/projects/${id}" style="--c:${c}">${img?`<img src="img/${img}.jpg" alt=""${/logo/.test(img)?' class="logo"':''}>`:''}<div class="in"><div class="k">${k} · ${dt}</div><div class="big">${big}</div><div class="who">${who}</div>${met?`<b class="met">${met}</b>`:''}</div></a>`).join('')}</div>`+
+[2026,2025,2024,2023].map(y=>`<div class="yr"><div class="yl">${y}</div>${STN.filter(s=>s[8]===y).map(([id,k,c,big,who,dt,met,img])=>`<a class="row" href="${id==='edu'?'#/about':'#/projects/'+id}" style="--c:${c}"><span class="dot"></span><div class="tx"><div class="k">${k} · ${dt}</div><div class="big">${big}</div><div class="who">${who}</div></div>${met?`<b class="met">${met}</b>`:''}${img?`<img src="img/${img}.jpg" alt="" loading="lazy">`:''}</a>`).join('')}</div>`).join('');
+let RL=1;function exFrame(){const _t=document.querySelector('#rw .tops');if(_t)$('#rw').style.setProperty('--lt',(_t.offsetHeight+70)+'px');document.querySelectorAll('.pubs').forEach(e=>e.remove());$('#rw').insertAdjacentHTML('afterend',`<div class="pubs"><div class="mono">Publications & presentations</div><h2>In print</h2>${[
+['First author','AI-powered ejection fraction estimation through cardiac electromechanical fingerprinting (cEMF): feasibility study','Proc. ASME Design of Medical Devices Conference, 2026','https://asmedigitalcollection.asme.org/BIOMED/proceedings/DMD2026/89435/V001T01A007/1233431'],
+['Co-author','Artificial intelligence enabled dielectric fingerprinting of arrhythmogenic substrates','Sensors 26(19), 2026'],
+['Co-author','Artificial intelligence enabled diagnostics using photoplethysmography (PPG): beyond SpO2 and heart rate','Life 16(9), 2026'],
+['Co-author','Perspectives on artificial intelligence enabled heart sound analysis for cardiac amyloidosis','Medical Sciences 14(7), 2026'],
+['Co-author','Artificial intelligence enabled lung sound auscultation in the early diagnosis and subtyping of interstitial lung disease','Journal of Clinical Medicine 14(23), 2025'],
+['Presentation','Smooth Operator: objective assessment platform for laparoscopic skills','IEEE FLEPS, 2026'],
+['Poster','Effects of DBS and dopaminergic medication on cognitive effort motivation and working memory in Parkinson\'s disease','UMN Fall Undergraduate Research Symposium, 2026','https://ugresearch.umn.edu/presentation-opportunities/fall-symposium/2026/sancia-mary-jerold-wilson']
+].map(([r,t,v,u])=>`<${u?`a href="${u}" target="_blank" rel="noopener"`:'div'} class="pub"><span class="pr">${r}</span><span class="pt">${t}</span><span class="pv">${v}${u?' ↗':''}</span></${u?'a':'div'}>`).join('')}<a class="bt" style="display:inline-block;margin-top:16px" href="https://scholar.google.com/citations?user=VbxxRpIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></div>`);
+requestAnimationFrame(exFrame);if(!document.body.classList.contains('r-exp'))return;const rw=$('#rw').getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.7-rw.top)/rw.height));$('#rw').style.setProperty('--p',p);$$('.row,.top3').forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('on',b.top<innerHeight*.85)})}
+requestAnimationFrame(exFrame);
+/* ---------- projects ---------- */
+const ORD=['vascudyne','abbott','ecg','mri','noel','netoff','urology','smooth','icp','pacing'];
+const FLAG=[],REST=['vascudyne','abbott','ecg','smooth','noel','netoff','mri','icp','urology','pacing'];
+function board(){$('#card').innerHTML=`<div class="phead"><div><div class="mono">Projects</div><h1 class="bh">Projects</h1><p class="lead">Each page has the full story: the problem, what I did, and how it turned out.</p></div><img class="pose" src="img/me-engineer.png" alt="Cartoon Sancia holding a circuit board"></div>${FLAG.length?'':''}<div class="flags" style="display:none">${FLAG.map((id,i)=>{const p=byId(id),c=COL[p.s];return `<a class="flag" href="#/projects/${id}" style="--c:${c};--i:${i}"><img src="img/${p.img}.jpg" alt="" loading="lazy"><div class="fb"><span class="tk">${p.kind} · ${p.dt}</span><b>${HOOK[id][0]}</b><span class="tt">${p.t}</span><p>${PBW[id][0]}</p><span class="to">${HOOK[id][1]}</span></div></a>`}).join('')}</div><div class="mono" style="margin:34px 0 6px">All projects</div><div class="rest">${REST.map((id,i)=>{const p=byId(id),c=COL[p.s];return `<a class="rrow2" href="#/projects/${id}" style="--c:${c};--i:${i}">${(p.logo||p.img)?`<img src="img/${p.logo||p.img}.jpg" alt="" loading="lazy">`:`<i class="sw"></i>`}<div><b>${HOOK[id][0]}</b><span class="tt">${p.t} · ${p.dt}</span></div><span class="to">${HOOK[id][1]}</span><span class="ar">→</span></a>`}).join('')}</div>`}
+const SEQ=FLAG.concat(REST);
+function card(id){if(!id||!byId(id)){board();return}const p=byId(id);const c=COL[p.s];const si=SEQ.indexOf(id),pv=SEQ[(si-1+SEQ.length)%SEQ.length],nx=SEQ[(si+1)%SEQ.length];const pbw=PBW[id];
+$('#card').innerHTML=`<div class="pnav"><a href="#/projects">← All projects</a>${si>=0?`<span><a href="#/projects/${pv}">‹ Prev</a><a href="#/projects/${nx}">Next ›</a></span>`:''}</div><div class="pc" style="--c:${c};--cc:${c}"><div class="mono" style="color:${c}">${p.kind} · ${SYS[p.s].n} · ${p.dt}</div><h2>${p.t}</h2><div style="color:var(--mut)">${p.role}${p.mentor?' · '+p.mentor:''}</div>
+<div style="margin-top:14px">${(p.links||[]).map(([l,u])=>u?`<a class="ph2 lk" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`:`<span class="ph2">${l}: add link</span>`).join('')}</div>
+${pbw&&!p.story?`<div class="pbw">${['The problem','What I built','What happened'].map((h,i)=>`<div><span>${h}</span><p>${pbw[i]}</p></div>`).join('')}</div>`:''}${p.img?`<img class="hero" src="img/${p.img}.jpg" alt="">`:''}<p style="font-size:19px;margin-top:18px">${p.sum}</p>${DEMOS[p.id]?'<div class="demo" id="demo"></div>':''}${p.story?`<div class="story">${p.story.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`:''}
+${p.quote?`<blockquote class="qt">“${p.quote[0]}”<cite>${p.quote[1]}</cite></blockquote>`:''}<div class="mono" style="color:${c};margin-top:30px">${p.story?'The details':'What I did'}</div>${p.subs?p.subs.map(([sid,h,bs])=>`<section class="sub" id="sub-${sid}"><h3>${h}</h3><ul>${bs.map(v=>`<li>${v}</li>`).join('')}</ul></section>`).join(''):`<ul>${p.b.map(v=>`<li>${v}</li>`).join('')}</ul>`}
+<div class="mono" style="color:${c};margin:26px 0 10px">Skills</div><div class="chipz">${p.sk.map(k=>`<a href="#/skills/${encodeURIComponent(k)}">${k}</a>`).join('')}</div>
+${(p.gal||[]).length?`<div class="mono" style="color:${c};margin:30px 0 12px">Gallery</div><div class="gl">${p.gal.concat(p.gal2||[]).map(([i,t])=>`<figure style="margin:0"><a href="img/${i}.jpg" target="_blank" rel="noopener"><img src="img/${i}.jpg" alt="" loading="lazy"></a><p>${t}</p></figure>`).join('')}</div>`:''}</div>`;
+if(DEMOS[p.id])DEMOS[p.id]($('#demo'))}
+/* ---------- about ---------- */
+const SHELF={books:['Books','Sci-fi and dystopian, mostly','I dabble in historical fiction too. My copy of Bill Bryson\'s The Body is dog-eared and worn.'],
+bake:['Baking','My favorite things to bake','Strawberry thumbprint cookies and mango mousse cake.'],
+audio:['Audiobooks','Always on','I can\'t fall asleep without an audiobook. It\'s getting to be a problem.'],
+camera:['Photography','A few of my favorites','Use the arrows or your keyboard to flip through.'],
+hike:['Hiking','Mist Trail, Yosemite','My favorite hike, from my high school grad trip. Squirrels stole my trail mix.'],
+climb:['Bouldering','Bouldering','I got so far ahead on credits that I ended up in a rock climbing class this semester. It\'s been fun.'],
+lists:['Lists','Lists and loose screws','Everything gets a list. Then I take something apart to see how it works, which was never on the list.']};
+const PH=[1,2,3,4,5,6];let phI=0;
+const lb=$('#lbox'),lbShow=i=>{phI=(i+PH.length)%PH.length;$('#lbimg').src='img/photos/p'+PH[phI]+'.jpg';$('#lbcap').textContent=(phI+1)+' / '+PH.length;const fg=lb.querySelector('figure');fg.classList.remove('flip');void fg.offsetWidth;if(lb.classList.contains('on'))fg.classList.add('flip')};
+const lbOpen=()=>{lbShow(phI);lb.classList.add('on');lb.setAttribute('aria-hidden','false')},lbClose=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true')};
+lb.querySelector('.lx').onclick=lbClose;lb.querySelector('.lp').onclick=()=>lbShow(phI-1);lb.querySelector('.ln').onclick=()=>lbShow(phI+1);
+lb.onclick=e=>{if(e.target===lb)lbClose()};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(phI-1);if(e.key==='ArrowRight')lbShow(phI+1)});
+(function(){const show=k=>{const s=SHELF[k];$$('#shelf .so').forEach(g=>g.classList.toggle('on',g.dataset.k===k));$('#snk').textContent=s[0];$('#snt').textContent=s[1];$('#snp').textContent=s[2];const n=$('#snote');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')};
+$$('#shelf .so[data-k]').forEach(g=>{g.onclick=()=>{const k=g.dataset.k;show(k);if(g.querySelector('.f2'))g.classList.add('alt');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('alt'),k==='camera'?500:2200);if(k==='camera')setTimeout(lbOpen,380)}})})();
+/* ---------- router ---------- */
+function route(){const h=location.hash.replace(/^#\/?/,''),[r,a]=h.split('/');const k={skills:'skills',experience:'exp',projects:'proj',about:'about'}[r]||'home';document.body.className='r-'+k;$$('.topnav a.l').forEach(l=>l.classList.toggle('on',l.dataset.r===k));
+if(k==='proj')card(a);if(k==='skills'&&a)deal(decodeURIComponent(a));if(k==='exp')RL=0;const sb=h.split('/')[2],se=sb&&document.getElementById('sub-'+sb);if(se)setTimeout(()=>{se.scrollIntoView({block:'start'});se.classList.add('hl')},90);else scrollTo(0,0);setTimeout(reveal,60)}
+addEventListener('hashchange',route);drawer();cursorFX();route();
+
+/* about: quiet reveals only */
+(function(){const ab=document.getElementById('about');if(!ab)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.4});
+ab.querySelectorAll('.hl,.squig').forEach(el=>io.observe(el));const arch=ab.querySelector('.arch');arch.addEventListener('pointermove',e=>{const r=arch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;arch.style.transform=`perspective(900px) rotateY(${(x*7).toFixed(2)}deg) rotateX(${(-y*7).toFixed(2)}deg)`});arch.addEventListener('pointerleave',()=>arch.style.transform='')})();
+/* cursor: small ring in the local accent color; becomes a labeled pill over clickable things */
+(function(){if(matchMedia('(pointer:coarse)').matches)return;const c=document.getElementById('cur');if(!c)return;const lab=document.createElement('span');c.appendChild(lab);
+addEventListener('pointermove',e=>{const t=e.target.closest('a,button,.so[data-k],[data-open]');let l='';
+if(t){if(t.matches('.so[data-k]'))l='+';else if(t.matches('a[target="_blank"],a[href^="mailto"]'))l='↗';else if(t.matches('a'))l='→'}
+lab.textContent=l;c.classList.toggle('lab',!!l);
+const s=e.target.closest('[style*="--c"]');c.style.setProperty('--cc2',s?getComputedStyle(s).getPropertyValue('--c').trim()||'#2a7a55':'#2a7a55')},{passive:true})})();
+
+</script></body></html>
